@@ -6,9 +6,11 @@ Updated 12 October 2026. The goal is to improve startup, loading and frame-time 
 
 ## Start here
 
+- [[Loading Methods 2026]]: ranked current techniques, genuine 2026 additions and three detailed primary-source research pages.
+
 - [[Current Build and Research Evidence]]: supplied game identity, native-boundary findings and tested candidate status.
 - [[Validation and Implementation Backlog]]: ordered work, no-loss gates, reproducible evidence and open blockers.
-- [Repository documentation mirror](https://github.com/Herbertofury/TS4-Accelerator/tree/main/wiki).
+- [Older repository documentation mirror, not yet synchronized with this wiki update](https://github.com/Herbertofury/TS4-Accelerator/tree/main/wiki).
 
 ## Best approach: remove repeated work first
 

@@ -1,0 +1,32 @@
+# Deep binary acceleration targets
+
+Static investigation of the supplied 1.128.90.1030 game build, 12 October 2026. Simulation SHA-256: `dd3dc6a36b026fe5b162502646ff0f7c4fe7b8d8074bc867e33bdf9bb3bd1f80`. No vendor code was executed, no engine hooks were enabled, and no game-speed gain has been measured.
+
+## What changed
+
+This pass follows registrations and instructions beyond strings and exported names. It identifies concrete native paths for codec dispatch, package header/index loading, resource enumeration, binary tuning and already-optimized collections. It also corrects assumptions about what the game lacks.
+
+## Ranked next investigations
+
+1. **Codec-boundary qualification.** The registered compressed-resource codec offers a more concrete selective native/Rust experiment than blanket rewrites. First establish actual call counts, byte sizes, total decode time, caller threads and critical-path contribution. Prove exact input/output, stream-end, error, buffer, lifetime and allocator behavior before comparing alternative implementations. Language choice alone establishes no speedup.
+2. **Repeated resource enumeration.** Native metadata gathering and fresh Python Key construction can still be expensive when repeated. Investigate same-query frequency and immutable native-key snapshots with authoritative invalidation. Preserve fresh mutable Key objects, result ordering, changed/deleted distinctions and callback return behavior. Cache reuse cannot rely on an incomplete notification contract.
+3. **Package I/O and scheduling.** There are native cache, enqueue and wait paths, including priority and conditional offset-related ordering. Establish which branches run and where waits occur before proposing a second scheduler or prefetch layer. A synchronous ReadFile backend alone does not prove the main thread performs it.
+4. **Binary tuning allocation and access.** Tuning includes packed tables with resource ownership and Python-object caches. Measure misses, allocations and repeated accesses; do not model every tuning load as text XML parsing or substitute raw bytes for managed Resource objects.
+5. **Collections: lower priority.** Dictionary intersection already enumerates the smaller dictionary, and frozendict already caches hashes. Do not spend effort reimplementing these without timing evidence.
+
+## No-loss acceptance gates
+
+- Exact build identity, ABI, object lifetime and thread/GIL qualification.
+- Baseline pass-through on unsupported resources or unqualified conditions.
+- Differential behavior tests including malformed/truncated data, output boundaries, exceptions, mutation, ordering, reload and pack changes.
+- Bounded memory and instrumentation overhead, without omitting content or simulation work.
+- Repeated matched cold/warm/incremental loads and gameplay frame-time tests. Report preparation time separately from game time.
+- Preserve originals, rollback and save/load compatibility. Any speed candidate that causes meaningful regression remains unpromoted.
+
+## Detailed findings
+
+- [[Native Loading Boundaries]]
+- [[Resource Lookup Deep Analysis]]
+- [[Native Collections Analysis]]
+
+These are research qualification targets, not shipping patches. Repository source lineage and the separately recovered candidate checkpoint remain distinct; publishing this documentation does not merge or deploy code.

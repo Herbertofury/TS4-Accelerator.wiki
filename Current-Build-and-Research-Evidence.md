@@ -1,0 +1,77 @@
+# Current build and research evidence
+
+Updated 12 October 2026. Static findings and offline tests are distinguished from live-game proof. No supplied game executable, DLL, native extension or packaged script was executed during this analysis. Full vendor binaries are not published here.
+
+## Supplied game build
+
+- Game executables: **1.128.90.1030**.
+- Simulation code: **1.200.0.718**.
+- Vendor Python: **3.7.0**. Its fixed file-version tuple is not a Python language version.
+- AMD64 PE32+; the main executable already has the large-address-aware flag. A generic 4 GB patch is not the answer.
+- Main executable SHA-256: `916b852b187b9c41b9c2d77af55e0d5ed6aaf06909661397d7aa98f2e4db78ab`.
+- Simulation DLL SHA-256: `dd3dc6a36b026fe5b162502646ff0f7c4fe7b8d8074bc867e33bdf9bb3bd1f80`.
+
+The inspected accelerator's old compatibility profiles do not qualify this pair. Preserve unknown-build behavior. No internal adapter or hook address was enabled by static analysis.
+
+## Findings that change implementation choices
+
+### Python/native boundary
+
+All 11 inspected native Python extensions link by name to the bundled Python DLL; their named imports resolve against its exports. The ctypes native Python-API mode skips GIL release/restore and checks Python errors. This strengthens a possible GIL-retaining boundary design but does not qualify the live public ctypes wrapper or import environment. Stock stable-ABI linkage is not established by this bundle.
+
+A passive runtime identity probe has 10 passing host tests and Python 3.7 grammar checks. It reads bounded metadata from already-loaded modules without target imports/calls or callback changes. It has not run in actual Python 3.7 or the game; collection allocates and is not a promise of zero observer effect.
+
+### Resource ownership
+
+Static tracing connected `_resourceman` module registration to its load wrapper and native Resource type. The returned object owns/releases an interface and exposes a read-only buffer tied to the exporter. Read-only exposure does not prove immutable backing memory or cross-thread safety. A raw cache span cannot simply replace this managed result.
+
+Native geometry and posture paths already exist. Profile repeated orchestration/boundary costs before proposing that rewriting a method in Rust eliminates Python work.
+
+### Profiling interfaces
+
+The inspected `_perf_api` wrappers parse/convert arguments but do not record counters on the traced paths. The separate guarded profiler contains real native work, can replace/clear Python profiling callbacks, and flushes to an unqualified sink. Returning successfully does not prove recording is active. It was not activated.
+
+### Graphics configuration
+
+The supplied rules already enable rendering-thread options under their CPU conditions. The 32-value texture-memory fallback is conditional, not proof that every installation is limited to that value. Raising SimCache limits or deleting precompiled shaders is not an evidence-backed universal fix. Reducing LOD/texture quality fails the preservation goal.
+
+## Latest offline candidates and experiments
+
+| Work | Executed evidence | Status |
+|---|---|---|
+| Frame-tail analyzer | 34 host tests, original tests retained; patch applicability checked | Isolated diagnostic candidate; no FPS gain |
+| Hook error-state preservation | 636 checks including an aggregate of 4,000 concurrent calls; -O0, -O2 and UBSan passes; parent independently reran | Correctness-only candidate; native tests and overhead measurement open |
+| Atomic first-event latch tweak | 66 paired local timing observations across six workloads, concurrency semantics tests | Not promoted: mixed/regressing cases |
+| Corrupt parse-cache repair | Static patch/hash checks and SQLite transaction probes; 14 Rust tests written | Rust tests unrun; not promoted |
+| Passive runtime identity probe | 10 host tests and Python 3.7 grammar checks | Actual game/Python 3.7 execution unrun |
+| Lazy cache / work elimination | Source-backed design and cost accounting | Requires implementation/native qualification |
+
+### Error-state candidate specifics
+
+A guard captures the caller's entry error before helper work, restores it immediately before each real API attempt, captures that attempt's result immediately, and restores the selected final error after path/conversion cleanup. Explicit denial retains access denied; retries return the final attempt's state.
+
+The adversarial harness poisons allocation, deallocation, conversion and logging state. It covers all six hook families, redirected/passthrough/null paths, success preserving error, explicit success error zero/nonzero, failure, ANSI/OEM fallback, both retry policies and denial. Deliberately removing entry restore, result capture or exit restore causes expected failures. These are mock fault-injection results, not proof the native Windows CRT currently triggers the injected failure.
+
+Added GetLastError/SetLastError operations can cost time. This patch does not defer logs, contain C++ exceptions or solve unload lifecycle. The original recovered source remains unchanged.
+
+### Rejected latch experiment
+
+Load-before-exchange avoided a recurring atomic write when latched, but first-event and other cases regressed in local tests. Shared counters erased much of the contention-only benefit. Nanosecond gate timings on a Linux host are not game frame times, Windows hook overhead or a release recommendation. Keep the rejected result to prevent repeating a cherry-picked optimization.
+
+## Earlier experiments: keep the caveats
+
+- Package verifier, writer-position and key-reuse models showed workload-dependent gains and regressions; portable models are not compiled Rust or game proof.
+- A repaired registry index passes extensive identity/mutation tests but slows metadata-heavy/growing workloads. It is not a universal cache solution.
+- A negative-path hook fast path was rejected after regressions.
+- A launch-order experiment produced an apparent 5% gain with zero direct treatment effect because of carryover. Cyclic rotation does not by itself control cache state.
+- A fixed 3% difference is not a statistical noise test.
+
+## Primary references
+
+- [PresentMon 2.6.0 console definitions](https://github.com/GameTechDev/PresentMon/blob/v2.6.0/README-ConsoleApplication.md)
+- [PresentMon 2.6.0 CSV implementation](https://github.com/GameTechDev/PresentMon/blob/v2.6.0/PresentMon/CsvOutput.cpp)
+- [Microsoft GetLastError](https://learn.microsoft.com/en-us/windows/win32/api/errhandlingapi/nf-errhandlingapi-getlasterror)
+- [Microsoft CreateFileW](https://learn.microsoft.com/en-us/windows/win32/api/fileapi/nf-fileapi-createfilew)
+- [DLL lifecycle best practices](https://learn.microsoft.com/en-us/windows/win32/dlls/dynamic-link-library-best-practices)
+
+The complete isolated research checkpoint was delivered to the project owner separately. This page does not imply those source artifacts have been committed to main. [[Validation and Implementation Backlog]] lists the remaining gates.

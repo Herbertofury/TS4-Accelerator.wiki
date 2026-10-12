@@ -1,0 +1,74 @@
+# Validation and implementation backlog
+
+Updated 12 October 2026. No current-game speedup is certified. Preserve the project invariant: improve performance and startup speed alongside work without losing capabilities, visual quality, simulation correctness, content or compatibility.
+
+## Ordered work
+
+### P0: reconcile source and establish a valid baseline
+
+- [ ] Reconcile the public older V8/Cargo 0.3.0 recovery with the separately recovered Cargo 0.7.0 checkpoint. Inventory missing files and verify hashes/lineage; never apply a newer patch blindly to an older tree.
+- [ ] Build the complete accelerator and runtime on Windows with the correct toolchain; check warnings and all relevant tests.
+- [ ] Keep game build 1.128.90.1030 unknown/unqualified until exact runtime compatibility is demonstrated.
+- [ ] Establish same-content baseline versus accelerated sessions, with safe disposable save copies and protected-data before/after verification.
+- [ ] Validate handshake, ordinary fallback, exact conflict winners, scripts/config visibility, Studio/Tray Importer and save/reload behavior.
+
+### P1: reduce loading work the accelerator owns
+
+- [ ] Compile and run the 14 isolated Rust cache-repair tests. Preserve exact corruption provenance, transaction rollback and source/database identity fencing.
+- [ ] Implement lazy encoded-cache decoding with identity checks before use and full corruption fallback; include memory peaks and clone/allocation costs.
+- [ ] Verify whether physical-shadow mode can omit an unused compiled-resource snapshot without weakening any final proof.
+- [ ] Measure temporary-set elimination and writer-position work in real Rust across small, large, mixed and failure workloads.
+- [ ] Keep Dirty/Uncertain outcomes explicit. Complete journal or portable final proof; do not silently turn proof failure into unchanged success.
+- [ ] Measure total launch preparation, game loading and observable interactivity separately. Include first build, unchanged reuse and incremental content changes.
+
+### P2: qualify gameplay smoothness
+
+- [x] Prepare additive frame-tail analyzer with 34 passing host tests.
+- [x] Audit synchronous runtime logging and test the latch-only alternative; reject promotion of mixed results.
+- [x] Prepare error-state correctness candidate; 636 checks, concurrent stress and three build configurations pass in the mock harness.
+- [ ] Run representative version-pinned real PresentMon traces through the analyzer, including valid boundary/zero cases before changing parser policy.
+- [ ] Validate actual Win32 error state, code-page behavior, MinHook integration and added guard overhead.
+- [ ] Correlate long frames with CPU stacks/scheduling, I/O and valid graphics/memory evidence before selecting an engine patch.
+- [ ] If logging intersects stalls, design a bounded diagnostic drain outside loader lock. Preserve event meanings and failure/exit observability; do not silently delete diagnostics.
+- [ ] Qualify any pure-data Rust batch or exact resource reuse against complete ownership, ordering, exceptions, invalidation and full original fallback.
+
+### P3: higher-risk research, only after attribution
+
+- [ ] Consider exact resource reuse/upload or driver submission changes only if relevant cost is measured.
+- [ ] Treat renderer replacement as a separate compatibility experiment, not a universal performance switch.
+- [ ] Do not disable garbage collection, remove simulation work, cap Sims/objects, strip effects, downsample textures or delete useful caches to make scores improve.
+
+## Measurement contract
+
+### Separate the questions
+
+Startup time, game loading, displayed pacing, Present-call pacing, input response and simulation speed are distinct outcomes. PresentMon `MsBetweenPresents` measures Present-call spacing. It is not proof of displayed FPS or simulation throughput.
+
+The candidate defines its descriptive “1% low” as 1000 divided by the arithmetic mean of the largest ceil(N/100) interval values in milliseconds. It is not reciprocal p99 or the average of instantaneous FPS values. Report selected-tail count/fraction, p95/p99/p99.9, maximum and average rate per run.
+
+Intervals strictly above 50 ms are one fixed diagnostic category, not a FPS cap, perceptual guarantee or pass gate. Report count, consecutive-run count, interval sums and excess above the threshold. Their sums are not automatically visible-freeze duration. Keep all validated raw intervals and declare phases before viewing scores.
+
+Default PresentMon 2.6.0 output does not provide the same columns as its legacy v2-metrics branch. Some unavailable metrics can be written as zero; optional column presence does not establish valid timing. Do not infer dropped frames or CPU/GPU bottlenecks from zero/NA alone. Preserve process/swapchain identity, collector/options hashes, loss status and raw captures.
+
+### Scenario matrix
+
+- Fixed camera route and zoom on the same populated lot.
+- Same household activity at normal speed; faster simulation tested separately.
+- Repeated Live / Build-Buy / CAS transitions and return.
+- Travel/loading and post-arrival play as separate declared phases.
+- First-use versus reused assets with explicit cache-state records.
+- Long-session repetition to reveal retained memory and accumulating work.
+
+Record game/runtime/collector identity, driver, display mode, settings, content inventory, save/profile, scenario and background workload. Do not alter quality or content between arms. Keep failed trials, focus changes, pauses and exclusions with reasons.
+
+Use predeclared counterbalanced/randomized ordering, a prior-state/carryover ledger and separate cold/warm strata. A process restart need not reset caches. Use independent runs/blocks for uncertainty; thousands of correlated frames are not thousands of independent trials. Choose confirmation sample size from pilot variability before collecting the confirmation set, not by stopping when the result looks favorable.
+
+### Release gate
+
+Require repeatable improvement of a predeclared meaningful endpoint, no material unexplained regression in other scenarios, unchanged rendered content/gameplay/save behavior, protected-data integrity, and acceptable memory and measurement overhead. A faster average with worse severe stalls is not an automatic pass. Finite tests cannot prove no dips on all machines.
+
+## Current status and next decision
+
+Offline analysis and isolated candidates are available; native build/current-game qualification remains open. The most actionable near-term performance bet is redundant-work elimination plus correct incremental loading, then targeted gameplay work guided by actual stall evidence. Publishing this backlog does not merge candidate code or certify compatibility.
+
+See [[Home]] and [[Current Build and Research Evidence]].

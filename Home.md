@@ -23,6 +23,12 @@ Updated 13 October 2026. The goal is to improve startup, loading and frame-time 
 
 - [[Lazy Encoded Cache Prototype]]: 143 tests per profile and limited Windows checks; 3,312 timing, 828 allocator and 192 untimed parity/fault trials. Some sparse/JSON load+scan cases improve about 30–34%, but dual-valid blob+JSON is 27.82% slower (14.21% with update+snapshot) and roughly doubles peak Rust-request accounting. The 65k-entry larger boundary and refactored eager control also show regressions. Not integrated; no game gain.
 
+## Focused controls and database improvement
+
+- [[Decoded Vector Capacity]] confirms 1.59 MB of spare bincode-vector capacity at 65,000 entries with actual types and locked dependencies.
+- [[Capacity Compaction Control]]: 147 tests per profile, 864 timings, 288 allocator controls and 54 parity/fault trials. Compaction recovers peak allocation but does not fix the timing regression; adverse cases remain. Not promoted.
+- [[Prepared Manifest Deletion]]: guarded reuse of two DELETE statements narrowly meets the declared synthetic criteria across 288 runs. Sparse preparation medians 789.7 to 746.6 ms; paired median −5.077%, exploratory interval −6.672% to −0.939%. Exact outputs pass, but adverse control tails and native qualification remain open. Separate source candidate; no default integration or game-speed claim.
+
 ## Start here
 
 - [[Deep Binary Acceleration Targets]]: registered codecs, native I/O queue, packed tuning, resource enumeration and already-optimized collections.

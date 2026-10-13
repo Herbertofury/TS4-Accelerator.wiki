@@ -30,3 +30,9 @@ This pass follows registrations and instructions beyond strings and exported nam
 - [[Native Collections Analysis]]
 
 These are research qualification targets, not shipping patches. Repository source lineage and the separately recovered candidate checkpoint remain distinct; publishing this documentation does not merge or deploy code.
+
+
+## Implementable next-step artifacts
+
+- [[Decoder Contracts and Tests]] ranks zlib-ng, zlib-rs and libdeflate by exact contract risk and specifies 24 differential-test families. Candidate-only acceptance of malformed input is a parity failure; fallback-on-error does not solve it. Decoder tests remain unrun.
+- [[Metadata Cache Design Model]] documents an isolated value-cache model with 34 passing host tests, fresh mutable outputs, separate existence domains and generation-change rejection. No engine generation authority has been proved.

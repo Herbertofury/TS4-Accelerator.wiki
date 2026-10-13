@@ -4,6 +4,10 @@ Welcome to the TS4-Accelerator wiki!
 
 Updated 13 October 2026. The goal is to improve startup, loading and frame-time lows without reducing graphics, content, simulation behavior, compatibility or available features. There is no verified current-game FPS or loading improvement in the latest offline research. Finite tests cannot guarantee zero frame dips.
 
+## Latest executed preparation checkpoint
+
+[[Combined Rust Preparation Candidate]] combines cache repair and checked logical-cursor writing: 97 Linux tests pass in debug and release, plus formatting, warnings-denied Clippy and release build. [[Rust Writer Cursor Qualification]] records 720 byte-identical synthetic timing outputs and large/boundary cases with inconclusive tails. These are preparation measurements, not measured game-loading or FPS gains. [[Codec Caller Observability]] explains why decoder output slack cannot yet be discarded as irrelevant.
+
 ## Start here
 
 - [[Deep Binary Acceleration Targets]]: registered codecs, native I/O queue, packed tuning, resource enumeration and already-optimized collections.

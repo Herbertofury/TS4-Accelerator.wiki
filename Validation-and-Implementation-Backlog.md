@@ -15,7 +15,7 @@ Updated 13 October 2026. No current-game speedup is certified. Preserve the proj
 ### P1: reduce loading work the accelerator owns
 
 - [x] Compile and run the isolated Rust cache-repair tests on Linux: all 14 original plus 2 additional SQLite regressions pass; all 83 workspace tests, Clippy, formatting and release-profile build pass. See [[Parse Cache Repair Rust Validation]]. Windows/MSVC/NTFS, injected parser-to-wrapper mutation and game/performance gates remain open.
-- [ ] Implement lazy encoded-cache decoding with identity checks before use and full corruption fallback; include memory peaks and clone/allocation costs.
+- [x] Implement a separate lazy encoded-cache prototype and measure memory peaks, clone/allocation costs and timing. See [[Lazy Encoded Cache Prototype]]; passing correctness does not qualify default integration.
 - [ ] Verify whether physical-shadow mode can omit an unused compiled-resource snapshot without weakening any final proof.
 - [x] Qualify actual Rust writer-position elimination on synthetic small, large, mixed and failure workloads: 81 writer-only tests in both profiles, 720 timed byte-identical outputs, retained large/boundary tail uncertainty. See [[Rust Writer Cursor Qualification]].
 - [x] Combine cache repair and writer in a separate source candidate: 97 debug and release tests, formatting, Clippy and release build pass. See [[Combined Rust Preparation Candidate]].
@@ -97,4 +97,7 @@ Static locators are not an allowlist or validated live hook API. Offline model t
 - [x] Qualify redundant hash-buffer removal: allocation reduction proven, speed nonregression unresolved. See [[Hash Buffer Allocation Candidate]].
 - [x] Implement separate opt-in runtime staging and snapshot preparation omission; 126 tests per profile and 108 preparation pairs, default unchanged. See [[Physical Only Staging Candidate]] and [[Snapshot Preparation Omission]].
 - [ ] Qualify snapshot omission with real Windows startup, forced/default prewarm controls and comparable OS cache states; preparation-only gains are insufficient.
-- [ ] Implement and qualify additive lazy encoded-cache API: preserve all SQL errors, raw dual-encoding repair provenance, alias compatibility and downstream source fences; keep existing eager defaults until measured qualification.
+- [x] Implement additive lazy encoded-cache API with 143 tests per profile and limited Windows-cfg check/Clippy; preserve SQL errors, raw repair provenance, alias compatibility and downstream source fences.
+- [x] Complete independent frozen-eager/candidate-eager/lazy measurements: 3,312 timings, 828 allocator and 192 untimed parity/fault trials. Document all regressions and retain the rejected preflight attempt.
+- [ ] Resolve lazy-cache dual-payload lifetime/peak regression, 65k-entry update+snapshot regression and refactored-eager nonregression before considering integration. Exact byte parity alone is insufficient; no default switch.
+- [ ] Qualify copied real-corpus, full CLI/shadow preparation and native Windows/NTFS/game behavior; cache-path synthetic gains are not startup or FPS gains.

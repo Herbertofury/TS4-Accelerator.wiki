@@ -63,3 +63,19 @@ Random 100,000-item same-priority/depth sorting improved from **544.1 to 69.5 ms
 **Decision:** keep the candidate isolated; frozen combined v2 remains unchanged. No full-preparation, Windows, game-loading or FPS improvement follows from a sort-only benchmark. Selective/lazy caching and sorted-input fast paths remain untested ideas, not accepted fixes.
 
 Evidence delivered to the owner: `TS4-Cached-Scanner-Sort-Qualification.zip`, **1,657,816 bytes**, SHA-256 `295a3e86b4e10edee96ccba18e3ef02bde80deb7882c384c8b51c2335f5006a0`. Contains full report, reproduction harness, source and raw timing/allocation evidence; excludes proprietary game payloads.
+
+## Verifier scratch reuse: correctness checkpoint, timing pending
+
+October 13, 2026: an isolated candidate retains two bounded buffers across resource comparisons within one verifier invocation, instead of allocating two for every resource. It preserves verification fences, reads, seek order, chunk sizes and error behavior in the tested cases. **102 workspace tests, 192 fault/trace parity cases, fmt and warnings-denied Clippy pass.** Independent review covered huge lengths, same-file handle ordering, partial errors and buffer reuse; equivalence under allocation failure is not established. Frozen source and release binaries remain unchanged.
+
+On the audited Magic-Bot metadata, baseline buffer requests total **62,242 allocations and 4.155 GB cumulative requested bytes per verification pass**; retained scratch needs at most **2 MiB**. This is allocation-volume arithmetic, not peak-memory reduction or elapsed-time acceleration. A separate bounded allocator demonstration measured **32 allocations / 0 reallocations / 6,316,268 cumulative bytes** versus **2 allocations / 6 reallocations / 2,105,424 cumulative bytes**; both reached **2 MiB peak requested live bytes** and zero live on return.
+
+A separate proposed verifier-only experiment covers the retained eight-small-CC, nine-mixed-CC and five-Simulation-package cohorts: 20 balanced randomized AB/BA pairs each, all raw results retained, warm OS cache/fresh processes, independent correctness checks, and separate allocation/RSS observation. Timing remains unreported until the preregistered gates and measurements complete. No preparation, launch or FPS gain is claimed.
+
+## Client streaming audit readiness and acquisition limit
+
+The Client.zip transfer was initiated once, but the browser download event timed out and no completed readable archive has been supplied to the auditor. **Actual Client corpus audit: NOT RUN.** Do not infer Client CRC integrity, resource counts, compression distribution, locality or speed from transfer allocation. No duplicate large download is being started while space is constrained.
+
+The owned streaming parser is prepared and independently reviewed: **22 unit/adversarial tests plus two tiny real-file parity checks**. ZIP64/central-directory allocation guards, malformed extents, missing selections, corrupt Deflate errors, input/output alias protection and output budget reservations were tested. It performs bounded sequential member reads without extraction or prepared shadows. Outer ZIP CRC checks do not verify inner resource codecs. The new prospective streaming phase has a **3 GiB free-space floor, 512 MiB staging envelope and 4 GiB RSS ceiling**; historical file-count budgets are unchanged.
+
+**Priority order:** establish a trustworthy way to avoid redundant whole-library I/O; bound memory by resource count as well as file count; measure actual game registration/asset demand; then consider conditional XML/list-membership changes. Client metadata may refine asset distributions but cannot prove the native startup critical path. Rust itself is not a performance result.

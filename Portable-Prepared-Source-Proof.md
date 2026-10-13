@@ -1,3 +1,22 @@
+## Coverage-only follow-through: 167-test checkpoint
+
+The published 164-test checkpoint remains frozen. A separate source copy adds three Linux tests in two test-only files; production code, dependencies, defaults, and launch routing are unchanged.
+
+- **Real truncation:** hashing observes actual reads `AAAA`, `BB`, then EOF after a 12-byte file is truncated to six bytes. The digest matches those six bytes, and the strict observer rejects the unstable file.
+- **Mixed-read limit:** ordered real writes produce completed states `AAAABBBB` → `CCCCBBBB` → `CCCCDDDD`, while hashing reads `AAAADDDD`, a whole-file state that never existed. The test deliberately changes mtime so this fixture is rejected. That rejection does not establish general coherent hashing or detection of every mixed read.
+- **Actual cwd change:** an isolated single-test child captures relative Mods/config paths, changes its cwd to conflicting decoys, and still validates the original selection. Editing the original config is detected. The shared test runner's cwd stays unchanged.
+
+All 167 distinct tests passed in both Linux debug and release: 153 core, 11 CLI, and 3 integration, with zero failures or ignored tests. Formatting, warnings-denied Linux Clippy, release build, and limited Windows-cfg check/Clippy passed. Independent source review found no bounded-scope blocker. Windows results are compile/cfg evidence only, not native runtime qualification.
+
+The existing tests that deliberately demonstrate unobserved ABA and late-write outcomes remain unchanged and passing. `Proven` still means observed equality under stable-input assumptions; no coherent-snapshot, writer-exclusion, or game-speed claim is added.
+
+The source-only evidence package includes all 107 source files, the two-file patch, exact command logs, review, and integrity manifests. Final tested source manifest SHA-256: `0303bd562928367fc0e97391653cf2adddd5de2d1ca512ac4544788d328e1a51`.
+
+
+---
+
+## Original frozen 164-test checkpoint
+
 # Portable proof prototype results
 
 13 October 2026. This is a source-development prerequisite for a safer final validation gate, not a deployed accelerator or game-speed result.

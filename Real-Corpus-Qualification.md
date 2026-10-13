@@ -121,3 +121,26 @@ The independently reviewed bundle `TS4-Per-Output-Verifier-Paired-Evidence.zip` 
 **Important launch-path boundary:** Launch requests verification, but a successful sealed warm-launch fast path returns before `build_shadow` / `verify_shadow`. This optimization therefore targets preparation and paths that actually reach verification, not an already successful sealed warm-launch shortcut.
 
 **Next gate:** a separately budgeted, CLI-shaped fresh-preparation disk-peak pilot is being prepared. The historical profiling harness holds ManifestDb through shadow building, while actual CLI preparation drops it earlier; a new end-to-end harness must mirror the CLI lifetime. No whole-preparation speed result exists yet. Native syscall tracing, Windows, game and release qualification remain unresolved, so **no production promotion**.
+
+## Full fresh CLI preparation: gain gate failed
+
+**Latest end-to-end decision: do not promote on performance grounds.** The preregistered full-preparation comparison did not demonstrate a speed benefit, despite earlier verifier-only gains.
+
+All **44 scheduled calls / 20 measured pairs** passed correctness. The same five original Simulation packages and supplied Resource.cfg produced four priority-separated outputs at priorities -40, -30, -20 and -15. Each invocation used a new empty disposable workspace; sources were warmed outside the measured interval. This is fresh tool state with warm OS source cache, not cold-disk or game-start testing.
+
+| Metric | Baseline | Per-output candidate |
+|---|---:|---:|
+| Entire CLI wall median | 1.886373 s | 2.039434 s |
+| Process max-RSS median | 118,640 KiB | 118,586 KiB |
+
+The observed ratio of arm medians is **1.08114 (+8.11%)**. The distinct median paired ratio is **1.03823**, with **95% bootstrap interval 0.97433–1.09731**, crossing 1; the candidate was slower in **12 of 20 pairs**. This establishes neither an end-to-end speedup nor a clear paired slowdown. The exact preregistered 5% gain gate fails. Overlapping RSS ranges and the candidate's larger observed maximum do not establish a memory improvement.
+
+One matched, pinned, uninstrumented CLI executable selected the unchanged baseline or per-output verifier at the two verification call sites. CLI setup, manifest/snapshot logic, database lifetime, writer and safety fences remained unchanged. Wall time used process creation through blocking wait4 completion, including startup, preparation, output and exit. Prewarming, post-run validation and cleanup were outside the metric.
+
+**Measurement limitation:** the identical disk guard's thread CPU time was about 22.5% / 21.5% of CLI wall time at arm medians. This is observer activity, not a causal overhead estimate; no subtraction or favorable rerun was performed. Every warmup, pair and tail remains. Native syscall tracing is still unavailable.
+
+Two qualification arms independently checked all **314,559 resource occurrences** and exact native-config output hashes; all scheduled outputs matched the four expected hashes. Original sources, configuration, historical evidence and frozen baseline pins remain unchanged. The prior three-shard equal-priority verifier experiment is a different setup and cannot substitute for this full-CLI result.
+
+Reviewed evidence: `TS4-Full-CLI-Negative-Result-Evidence.zip`, **1,382,677 bytes**, SHA-256 `71fa5ddf223fd940200f394337c501f52c5b65b2d9c8ae6542a37d8b3b8cbaf7`; all 430 members/CRCs validated. No proprietary payloads are redistributed. The successful preceding disk-peak pilot was a sizing/correctness run, not speed evidence.
+
+**Next investigation:** distinguish redundant work from reads protecting different source-mutation windows. No portable whole-file hash is being removed merely because another hash exists. A possible initial hash/index-read fusion has a static Simulation byte-saving ceiling below about 0.986% of modeled logical read demand; that alone does not justify claiming meaningful acceleration. Rank larger manifest, resource-count and snapshot costs using qualified phase diagnostics before another candidate.

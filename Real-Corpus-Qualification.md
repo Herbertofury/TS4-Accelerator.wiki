@@ -32,4 +32,24 @@ The new scale work will separate package count, resource count, actual bytes, pa
 
 Content-free evidence bundles preserve source/binary/archive identities, commands, complete pass/fail observations and newly authored checkers. They contain no vendor bytecode, resource payloads, generated shadows or binary snapshots. Full detailed resource manifests remain private.
 
-Next gates: safely inspect Client.zip; actual file-count capacity cases; isolated cached-sort candidate with exact ordering equivalence; controlled measurements; native Windows/NTFS and game/save/content/frame-time testing. Existing production freshness and concurrent-writer limitations remain open. No experiment has been silently promoted into the combined-v2 baseline.
+Next gates: safely inspect Client.zip; extend file-count evidence toward realistic byte/resource scale; isolated cached-sort candidate with exact ordering equivalence; controlled measurements; native Windows/NTFS and game/save/content/frame-time testing. Existing production freshness and concurrent-writer limitations remain open. No experiment has been silently promoted into the combined-v2 baseline.
+
+
+## Actual 100,000-file qualification completed
+
+**October 13, 2026:** all 48 preregistered offline preparation profiles passed across 1,000 / 10,000 / 50,000 / 100,000 distinct-inode files, in unique-key and conflict-heavy shapes. Each cell covers fresh, warm profile, forced full hash, 1% edit, 1% addition and 1% removal. Additions reach 101,000 files at the largest scale. Empty-library, zero-resource and internal duplicate-TGI exact-passthrough pilots also passed. No baseline correctness failure, RSS/disk stop or timeout occurred.
+
+| 100k shape | Fresh | Warm profile | Forced full hash | Fresh outputs |
+|---|---:|---:|---:|---:|
+| Unique | 6.514 s | 3.499 s | 3.730 s | 393 |
+| Conflict-heavy | 16.458 s | 5.709 s | 6.829 s | 90,001 |
+
+Maximum profile RSS across the matrix: **288.6 MiB**; separate independent Python oracle maximum: **547.3 MiB**. Four Rayon workers, Linux overlayfs, flat directories, 4 GiB RSS limit and 5 GiB free-disk floor. Each source package is an owned 172-byte DBPF with one uncompressed resource. Each 100k source tree has only **17,200,036 logical bytes including configuration**, about 409.6 MB allocated file blocks. This proves file-count handling for these fixtures, **not physical-TB throughput, resource-heavy real-mod behavior or game performance**.
+
+Every qualified profile independently checked full ordered occurrences, stored payload hashes, strongest source/entry identity, exact passthrough bytes, source/config hashes before/after, complete SQLite relational rows/schema/integrity, and snapshot tables with independent BLAKE3 checksum/content address. Executable pins and pristine originals stayed unchanged. Serialized cache blobs were hashed but not independently bincode-decoded.
+
+These are single observations per workflow, with no candidate comparison or statistical speedup claim. Warm means full offline preparation, not ordinary Launch or native journal reuse; fresh workspace does not mean cleared OS cache. At 100k, conflict-heavy removal reused 90,000 outputs yet took **10.637 s**, demonstrating that output reuse does not imply incremental-byte-proportional work.
+
+The initial 10k attempt encountered a harness-only PermissionError reading optional /proc I/O telemetry. All partial logs and the original harness were retained; its incomplete addition timing was excluded. Optional I/O telemetry was removed without an access workaround, and the entire cell restarted from fresh copies/workspace. The 48 primary records are the qualified runs. Full packaging retains this incident rather than discarding it.
+
+Next: isolated exact-order cached-sort qualification is running; Client.zip data inspection and native Windows/game/frame-time testing remain outstanding. No candidate has been promoted into frozen combined v2.

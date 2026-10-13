@@ -88,3 +88,13 @@ See [[Deep Binary Acceleration Targets]] and its three evidence pages.
 - [ ] Treat native smaller-dictionary intersection and cached frozendict hashing as already optimized until evidence identifies remaining cost.
 
 Static locators are not an allowlist or validated live hook API. Offline model tests are not engine equivalence or performance results.
+
+
+## Latest follow-through, 13 October
+
+- [x] Combined v2: 101 tests per profile and limited Windows-cfg check/Clippy; exact token formatter incorporated, other experiments excluded.
+- [x] Test and measure owned-cache cloning removal and deferred destruction; preserve mixed results and reject blanket promotion. See [[Owned Cache Mixed Results]] and [[Deferred Cache Drop Control]].
+- [x] Qualify redundant hash-buffer removal: allocation reduction proven, speed nonregression unresolved. See [[Hash Buffer Allocation Candidate]].
+- [x] Implement separate opt-in runtime staging and snapshot preparation omission; 126 tests per profile and 108 preparation pairs, default unchanged. See [[Physical Only Staging Candidate]] and [[Snapshot Preparation Omission]].
+- [ ] Qualify snapshot omission with real Windows startup, forced/default prewarm controls and comparable OS cache states; preparation-only gains are insufficient.
+- [ ] Implement and qualify additive lazy encoded-cache API: preserve all SQL errors, raw dual-encoding repair provenance, alias compatibility and downstream source fences; keep existing eager defaults until measured qualification.

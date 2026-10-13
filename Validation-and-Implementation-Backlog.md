@@ -20,6 +20,7 @@ Updated 13 October 2026. No current-game speedup is certified. Preserve the proj
 - [x] Qualify actual Rust writer-position elimination on synthetic small, large, mixed and failure workloads: 81 writer-only tests in both profiles, 720 timed byte-identical outputs, retained large/boundary tail uncertainty. See [[Rust Writer Cursor Qualification]].
 - [x] Combine cache repair and writer in a separate source candidate: 97 debug and release tests, formatting, Clippy and release build pass. See [[Combined Rust Preparation Candidate]].
 - [ ] Measure combined end-to-end preparation on representative copied content, including memory, cold/warm state, tails and Windows filesystem behavior. Temporary-set elimination remains separate work.
+- [x] Execute isolated typed-refresh Linux gates: 84 workspace tests including 17 refresh regressions, formatting, Clippy and release build pass. See [[Journal Refresh Rust Validation]]. This is independent of the combined preparation candidate.
 - [ ] Keep Dirty/Uncertain outcomes explicit. Complete journal or portable final proof; do not silently turn proof failure into unchanged success.
 - [ ] Measure total launch preparation, game loading and observable interactivity separately. Include first build, unchanged reuse and incremental content changes.
 

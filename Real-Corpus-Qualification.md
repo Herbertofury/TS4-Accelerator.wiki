@@ -169,3 +169,20 @@ Rows include nested aggregates and must not be added as independent stages. This
 **Next candidate, correctness first:** bounded multi-row resource INSERTs, retaining the existing schema, both indexes, durability, transaction boundaries, exact 16-character uppercase instance-ID TEXT format, source ordinals and freshness fences. The baseline already reuses a prepared statement; do not claim that merely preparing SQL is a new optimization. Bind limits, tiny/empty packages, changed/unchanged/removal paths, IDs near i64::MAX and injected failure/rollback behavior require differential tests. Formatting changes, index deferral and durability reductions are outside this first candidate. No batch-insert speed result or production promotion exists yet.
 
 Reviewed evidence: `TS4-Actual-CLI-Attribution-Evidence.zip`, **583,609 bytes**, SHA-256 `746c01a723bdcedaca0918310be237a30e0b11d7c1155d35d5768c684b47536e`; all 158 members and hashes validated. No game payloads or generated package bytes are included.
+
+
+## Bounded INSERT correctness qualification — 13 October 2026, 22:55 UTC
+
+**Scoped correctness passed; performance not yet measured or promoted.** Following the actual CLI attribution above, an isolated candidate batches a prefix of large-package resource rows into fixed 64-row SQLite INSERTs. Small packages, noncanonical schemas, custom triggers, unsupported limits and near-exhausted ROWIDs retain the original loop. The original verifier, formatting, schema, indexes, durability, transaction boundaries and source/output fences remain intact.
+
+- Final core suite: **109/109 passed**. The initial 105-pass/3-failure run and its test-only corrections are retained, not erased. The low-limit failure was in verification; both writers succeeded. A persistent test cancellation callback also interrupted cleanup in the original baseline; the corrected one-shot fault proves partial-second-batch and prior-package rollback. Sustained cancellation is not claimed fixed.
+- One instrument-free CLI Build used the five original Simulation packages and supplied Resource.cfg: **314,559 resources, four rebuilt native outputs, 140,171 winners, 125,716 conflicts, zero repairs**. Independent full resource decoding/metadata checks passed; all four output hashes match.
+- Complete typed manifest values, IDs, blobs and schema match. Snapshot bytes match exactly. Source inputs and frozen source pins remain unchanged.
+- Historical state caveats are explicit: the retained reference was a no-op seal, while this was a fresh build. Only independently asserted rebuild/reuse fields, workspace paths and verified output timestamps are normalized. The historical workspace lacks the original CLI's last-scan-summary.json, so its eight fields are checked against frozen source and fixed fresh-input expectations; no missing-file byte parity is claimed.
+- Error contract: exact persisted rollback/public error category; private post-error SQLite counters may differ between single-row and multi-row statement failure. Successful counters match. Random ROWIDs at i64::MAX use the original fallback and invariant checks, not false cross-run ID equality.
+
+Independent review approved the evidence. Sequential builds and the real CLI stayed within the prospective 260 MiB phase cap and 3 GiB free-space floor. Only the new disposable workspace/build targets were removed after evidence checks. No game/vendor code was executed.
+
+Evidence: qualification-bundle.tar.gz, 3,099,967 bytes, SHA256 `6a2f3228aa58093052a5e99ae478f3fe69a853bc151e1fb376741eb61845517f`. Source-manifest SHA256 `8555390b8206d5fd5e51b62bf84999bd6baa7165b27f47540bb7b3b617debc37`. Experimental Linux CLI SHA256 `0628323cba6a2ec4c4ac9cbda676f8b239e56e6a288de599df886dada0f227d6`.
+
+Next: a separately controlled original-versus-batch whole-CLI comparison, including small-package overhead. The prior verifier candidate's failed full-preparation speed gate remains valid. No current claim of faster Sims loading, FPS improvements, Windows compatibility or instant terabyte-scale loading.

@@ -1,0 +1,35 @@
+# Real-corpus qualification
+
+13 October 2026. Offline Linux correctness checks of the supplied Simulation, Shared and Magic-Bot archives against the frozen combined-v2 Accelerator. Client.zip (18.51 GB as displayed by Drive) is pending sequential disk-budgeted processing. No Windows/game process was executed and no game loading/FPS improvement is established.
+
+## Verified baseline
+
+The recovered combined source matches all 103 frozen source hashes. Rust 1.85.0 passes 101 distinct tests in each debug/release profile, formatting, warnings-denied Clippy and release builds. Python has 48 passed tests and seven PowerShell-dependent skips. The POSIX C++ shim passes, including 21 malformed-snapshot rejections. The owned synthetic differential matrix passes 58 structural cases and three winner scenarios. Independent snapshot BLAKE3 validation is qualified with 210 official-vector checks and corruption rejection.
+
+## Actual corpus results
+
+| Corpus | Original DBPF files | Resource occurrences | Result |
+|---|---:|---:|---|
+| Simulation | 5 packages | 314,559 | Independent structure, codec and prepared-output parity pass |
+| Shared | 18 .world files | 4,489 | Independent structure/codec and production parser checks pass |
+| Magic-Bot | 369 packages | 31,121 | Independent structure, codec, prepared-output and snapshot parity pass |
+
+Simulation/Shared contain 310,713 complete zlib streams and 4,241 RefPack streams. All independently decode to declared lengths. Magic-Bot contains 22,495 zlib resources and 8,626 uncompressed resources; no malformed input, unknown codec or internal duplicate TGI was found in this sample.
+
+Simulation preparation retains all 314,559 occurrences across four outputs. The independent model matches 140,171 final TGI occurrences and 3,449 final deletion-marker occurrences under the shipped Resource.cfg. Four outputs are reused on unchanged and forced-hash runs. Fourteen malformed-copy tests have the expected outcomes; an internal duplicate TGI becomes byte-exact passthrough. Shared .world files are parser/decoder evidence, not a claim that the current Mods pipeline automatically accelerates world loading.
+
+Magic-Bot preparation retains all 31,121 occurrences across 150 outputs and matches 30,967 modeled winners. Five keys collide across packages, with differing decoded content in four classes, so order matters. No user Resource.cfg was supplied for this collection: these tests use an explicit synthetic equal-priority configuration, not a claim about the user's installed mod order. Unchanged and forced-hash runs reuse all 150 outputs. Every stored and decoded payload and associated metadata matches independently; snapshot fields/chains and BLAKE3 checksum match. Original files remain unchanged.
+
+“Winner” means last occurrence under the declared Accelerator precedence model. Marker bytes/metadata are preserved; native game resolution and live/deleted semantics still require runtime qualification.
+
+## Performance boundary
+
+The first/warm/full-hash runs were concurrent-host diagnostic observations, not a controlled performance comparison. A fresh workspace is not a cold OS cache. The profile performs full preparation checks; it is not the NTFS journal warm-launch route. Cache hits and reused outputs do not eliminate whole-library content reads on the portable path.
+
+The new scale work will separate package count, resource count, actual bytes, path sorting, SQLite/cache work, snapshot memory, payload verification and game startup. Synthetic 100,000-file tests will not be labeled a physical-terabyte test. First reads/copies, warm filesystem cache, warm preparation and warm in-process simulation remain distinct.
+
+## Evidence and next steps
+
+Content-free evidence bundles preserve source/binary/archive identities, commands, complete pass/fail observations and newly authored checkers. They contain no vendor bytecode, resource payloads, generated shadows or binary snapshots. Full detailed resource manifests remain private.
+
+Next gates: safely inspect Client.zip; actual file-count capacity cases; isolated cached-sort candidate with exact ordering equivalence; controlled measurements; native Windows/NTFS and game/save/content/frame-time testing. Existing production freshness and concurrent-writer limitations remain open. No experiment has been silently promoted into the combined-v2 baseline.

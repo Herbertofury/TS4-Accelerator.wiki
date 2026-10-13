@@ -2,7 +2,7 @@ Welcome to the TS4-Accelerator wiki!
 
 # Faster loading and smoother play, without losses
 
-Updated 12 October 2026. The goal is to improve startup, loading and frame-time lows without reducing graphics, content, simulation behavior, compatibility or available features. There is no verified current-game FPS or loading improvement in the latest offline research. Finite tests cannot guarantee zero frame dips.
+Updated 13 October 2026. The goal is to improve startup, loading and frame-time lows without reducing graphics, content, simulation behavior, compatibility or available features. There is no verified current-game FPS or loading improvement in the latest offline research. Finite tests cannot guarantee zero frame dips.
 
 ## Start here
 
@@ -22,7 +22,7 @@ Updated 12 October 2026. The goal is to improve startup, loading and frame-time 
 
 Priority candidates:
 
-1. Repair corrupt parse-cache entries so a reparse actually repairs the stored row instead of repeating at every launch. The isolated design has exact database/source/payload provenance guards; its Rust tests are written but unrun.
+1. Repair corrupt parse-cache entries so a reparse actually repairs the stored row instead of repeating at every launch. The isolated design has exact database/source/payload provenance guards; its 16 repair tests and all 83 Linux workspace tests now pass on Rust 1.85.0, alongside Clippy, formatting and a release-profile build. Windows/game qualification remains open. See [[Parse Cache Repair Rust Validation]].
 2. Load encoded cache rows lazily into the package jobs that need them. Check source identity before decoding; preserve stale/corrupt fallback and final source fences.
 3. Avoid building a compiled-resource snapshot when the selected physical-shadow route does not consume it. First verify every consumer and retain all required launch proofs.
 4. Reduce redundant temporary sets, decoded copies, scans and allocations in planning/writing. Validate actual Rust behavior, including Unicode, error handling and memory pressure.

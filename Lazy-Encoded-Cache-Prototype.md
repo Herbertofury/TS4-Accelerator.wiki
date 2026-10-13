@@ -199,3 +199,51 @@ Use run.sh with explicit cargo +1.85.0. It pins CARGO_HOME/RUSTUP_HOME to the ap
 Final logs: fmt-freeze-check, tests-freeze, clippy-freeze, release-tests-freeze and release-freeze. Earlier failed test/lint/format logs remain: missing test imports, two deliberate scoped Clippy design choices, and a differential fixture whose two writes initially received different timestamps. The latter was corrected to use the same predeclared stale timestamp; it was not a production mismatch. The two local lint allowances document preserving alias key spelling without cloning every path and avoiding a per-hit heap box for a short-lived cache decision. No global warning suppression is added.
 
 lazy-encoded-cache.patch applies to frozen v2. VALIDATED_SOURCE_MANIFEST.sha256 describes the exact 107-file delivered source tree; source/SOURCE_MANIFEST.sha256 remains historical input metadata. Packaging verifies clean patch application and exact whole-tree reconstruction. The delivered payload manifest excludes itself to avoid self-reference. Targets, executables, bytecode and downloaded dependencies are excluded; the existing tiny synthetic.package test fixture is data.
+
+
+---
+
+# Encoded-cache lifetime design audit (read-only)
+
+13 October 2026. Written after the mixed three-arm results were frozen as archive SHA-256 2eceb8891272ad83849836803b5dc8b9de635bb8c5b5e031c71ddf68ba72626a. No production source changes or new performance runs.
+
+## Conclusion
+
+Per-row raw release can reduce overlap with successful decoded reports, but it cannot remove the all-raw-before-scan memory floor. It is not a drop-in change to the existing immutable shared HashMap: lookup receives borrowed rows and cannot safely destroy their payloads while other workers may still observe them. A separate, explicitly reviewed ownership-transfer path would be required. No blanket memory or performance improvement follows from this design.
+
+## Provenance and prevalence
+
+Candidate manifest.rs:600–626 serializes binary metadata on an actual upsert, inserts parsed_json=NULL and explicitly clears JSON on conflict. Thus new/rewritten current-writer rows are normally binary-only. But manifest.rs:557–596 skips the upsert for unchanged fingerprints or updates placement metadata without clearing payloads. Accepted legacy/manual dual-valid rows can persist; prevalence in actual user manifests is unknown. The measured dual-valid regression remains valid API coverage and is not dismissed as impossible.
+
+manifest_encoded.rs:82–111 performs all nine conversions in original order before filtering. The accepted row retains both encodings and exact signed size/time/token/fingerprint. manifest_encoded.rs:114–146 completes this SQL snapshot and alias dispatch before scanning. Moving raw release after eligible success must not prefilter SQL fields, drop the unselected JSON before a possible codec rejection, reinterpret scalars, use worker SQLite or requery a changed database snapshot.
+
+## Quantified irreducible floor
+
+The predeclared BOTH_VALID fixture has 16 rows ×4096 entries, with 2,362,592 blob bytes plus 11,438,656 JSON bytes = 13,801,248 raw payload bytes. All are live when Unique finishes loading, before any source eligibility/decoding. Keys, strings, HashMap capacity and baseline live allocations are additional. A design releasing rows only during scan therefore has a payload-only lower bound above 13.80 MB for this case, already about 24.7% above the measured frozen-eager median peak of 11,064,905 bytes. Perfect post-load release cannot establish parity with that eager peak while preserving this all-raw-before-scan architecture.
+
+Current lazy load+scan median peak is 22,183,209 bytes, so reducing overlap could still help. This bound concerns logical Rust-requested payload sizes, not physical memory/RSS. SQLite/native allocations and allocator-resident freed pages are separate. Phase results also show lazy BOTH_VALID load itself is slower (median 7.36 ms versus frozen 5.55 ms), before workers could release rows. Current measurements establish lifetime cost but do not causally isolate allocator, locality or copy effects.
+
+## Feasible ownership control, if separately authorized
+
+1. Keep the loader and SQL-path-alias eager compatibility branch exactly unchanged. No threshold based on timing or payload sizes.
+2. After the same successful discovery, determine whether candidate paths repeat under PathBuf equality. If any repeat, retain the frozen immutable shared lazy path for the entire scan. This correctness dispatch preserves independently refreshed identities, repeated eligible decodes and first-report repair-provenance consumption. It is not a workload-tuned threshold.
+3. Only for proven unique discovered paths, move each matching raw row into an owned indexed worker job before Rayon. No shared mutable map, per-worker SQLite, or mutex. Keep report order and the real metadata/token/parse machinery. Public eager/borrowed APIs remain unchanged.
+4. An owned job performs fresh metadata/token eligibility first. Ineligible/full-hash rows can be dropped without decoding because no later duplicate can consume them. Eligible successful decoding moves the parsed package and small fields into the record and drops both raw encodings immediately. Success means no rejected-encoding proof is needed.
+5. Eligible codec rejection retains the exact owned raw row through fresh parsing. The ordered completion carries it as a possible rejection, applies the same matches_record and post-parse source fence, and publishes proof only after the entire scan succeeds. Unselected JSON, signed size, literal modified_ns, token and fingerprint move unchanged to the existing transactional comparison. No recomputed/normalized provenance.
+6. Fatal metadata/token errors discard partial reports/proofs; retries reload the actual database. Existing post-wrapper commit-time source-fence gap stays explicit. Source observation and allocation/deallocation timing can change; no concurrent-source race equivalence is promised.
+
+This adds a serial duplicate check, map removals and owned-job allocation. Earlier decoded-owned experiments demonstrated that such overhead and drop timing can regress tiny/deletion-heavy cases. That history is a warning, not evidence that this different encoded-owned control will improve. A correctness-preserving fallback also intentionally leaves duplicate/alias memory costs unchanged. If preserving the current shared-map architecture is a strict constraint, this approach is out of scope and no safe per-row drop-only patch is proposed.
+
+A per-row mutex/state transition is less attractive: later duplicates still need identical hit values/eligibility, requiring retained parsed state or raw bytes and often a clone. It adds synchronization and error/scheduling questions without eliminating the initial raw floor. Arc alone does not release bytes while the map retains a strong reference.
+
+## Separate retained-vector-capacity hypothesis
+
+The frozen eager lookup clones CachedPackageParse (scanner.rs:286–303); the lazy path moves the freshly deserialized package (manifest_encoded.rs:225–234). Local locked serde_core 1.0.228, src/de/impls.rs:1157–1168, initializes Vec from cautious size_hint then pushes. Its src/private/size_hint.rs caps the initial reservation at 1 MiB. At ResourceEntry size 40, initial capacity for a large sequence is 26,214. Geometric growth would reach 104,856 entries for both 65,000 and 100,000 lengths; the exact capacity must be checked by an owned diagnostic, not assumed as a language guarantee.
+
+For 65,000, that predicts 39,856 spare entries ×40 =1,594,240 bytes. The observed larger-boundary median peak difference is 14,633,830 lazy minus 13,039,580 frozen =1,594,250 bytes. This near-exact agreement motivates the diagnostic but does not establish why snapshot time rose or prove capacity alone caused it. For 100,000, predicted spare capacity is much smaller. Successful-row raw release cannot fix report-vector slack after the raw map is already gone.
+
+## Gates before any implementation or new performance claim
+
+First record decoded, cloned and moved Vec lengths/capacities on actual DbpfPackage using the same locked serde/bincode and sizes around allocation boundaries. No timing claim. Treat shrink_to_fit and exact-size decoding as hypotheses: shrinking may reallocate/copy; trusting an untrusted encoded count for an unbounded allocation can weaken malicious-input/OOM defenses. Preserve the existing decoder and error behavior unless a separate review proves equivalence.
+
+An ownership prototype would need all existing 143 tests, SQL/alias/WAL matrices, duplicate differential pipelines, corruption/raw-proof/fence/retry tests, plus owned-row lifetime counters and worst-case rejected/dual-payload cases. Benchmark original frozen v2, frozen mixed candidate and the structural control with isolated targets, effective-arm checks, all current shapes, capacity boundaries and predeclared new holdouts. Include complete bookkeeping/destruction, downstream update+snapshot work, all tails and all memory regressions. No adaptive cutoffs, source defaults or integrations are proposed here.

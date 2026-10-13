@@ -34,9 +34,16 @@ These are research qualification targets, not shipping patches. Repository sourc
 
 ## Implementable next-step artifacts
 
-- [[Decoder Contracts and Tests]] ranks zlib-ng, zlib-rs and libdeflate by exact contract risk and specifies 24 differential-test families. Candidate-only acceptance of malformed input is a parity failure; fallback-on-error does not solve it. Native candidate/vendor decoder tests remain unrun.
+- [[Decoder Contracts and Tests]] ranks zlib-ng, zlib-rs and libdeflate by exact contract risk and specifies 24 differential-test families. Candidate-only acceptance of malformed input is a parity failure; fallback-on-error does not solve it. Subsequent zlib-ng candidate host tests are now recorded below; vendor parity remains unrun.
 - [[Metadata Cache Design Model]] documents an isolated value-cache model with 34 passing host tests, fresh mutable outputs, separate existence domains and generation-change rejection. No engine generation authority has been proved.
 
 - [[Host Zlib Fixture Corpus]] supplies 221 deterministic owned inputs. Host zlib 1.3.2 passed 171 expected accepts and 31 expected rejects; 19 cases are observation-only. This is not bundled-vendor or candidate equivalence, and Python does not expose the exact one-call native contract.
 
 - [[Native System Zlib Reference]] runs the exact one-call pattern on installed Linux zlib 1.3.1: 546 cases pass across three harness builds and an independent rerun, including native zero-capacity, guard controls and allocation failures. Failure writes beyond reported total_out were observed. Windows/vendor/candidate parity remains untested.
+
+
+## Executed candidate follow-through, 13 October
+
+- [[Zlib ng Qualification]]: official 2.3.3 generic and dispatched builds, 3,276 fresh checks plus 108 reset checks across three libraries/builds, independently reproduced. Logical outputs pass the corpus; generic success-slack differences and allocator/failure differences remain explicit.
+- [[Decoder Synthetic Benchmarks]]: 1,296 measured batches, balanced randomized rounds, fresh and reused contexts separated. Medium/large cases improve selectively; fresh tiny calls regress and generic stored-block cohorts regress. No universal replacement or game-speed claim.
+- [[Parse Cache Repair Rust Validation]]: 83 Linux workspace tests, including 16 repair tests, plus formatting, Clippy and release build now pass. These are actual Rust checks, not prior models; Windows/game gates remain open.

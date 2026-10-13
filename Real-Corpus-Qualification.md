@@ -52,4 +52,14 @@ These are single observations per workflow, with no candidate comparison or stat
 
 The initial 10k attempt encountered a harness-only PermissionError reading optional /proc I/O telemetry. All partial logs and the original harness were retained; its incomplete addition timing was excluded. Optional I/O telemetry was removed without an access workaround, and the entire cell restarted from fresh copies/workspace. The 48 primary records are the qualified runs. Full packaging retains this incident rather than discarding it.
 
-Next: isolated exact-order cached-sort qualification is running; Client.zip data inspection and native Windows/game/frame-time testing remain outstanding. No candidate has been promoted into frozen combined v2.
+Cached-sort qualification is complete and rejected for promotion; see below. Client.zip data inspection and native Windows/game/frame-time testing remain outstanding. No candidate has been promoted into frozen combined v2.
+
+## Cached scanner sort qualification: not promoted
+
+Completed October 13, 2026. The isolated candidate preserves exact ordered identities and passes **106 debug tests, 106 release tests, fmt, Clippy, and the 165-case parity matrix**. However, **102 of 165 cases had slower candidate medians**, including substantial ordered, reversed and distinct-prefix regressions. Retain all raw measurements and all 102 regressions.
+
+Random 100,000-item same-priority/depth sorting improved from **544.1 to 69.5 ms** for short paths and **2317.7 to 249.5 ms** for 512-byte paths. These favorable cases do not justify global adoption. Peak live sort-owned allocation requests reached **121.3 MB versus about 6.4 MB** baseline; allocation-process high-water maxima were **228.5 versus 115.6 MiB**. Shared-machine variability included a retained 46.47-second baseline sample in a 2.68-second-median case, limiting precise percentage claims.
+
+**Decision:** keep the candidate isolated; frozen combined v2 remains unchanged. No full-preparation, Windows, game-loading or FPS improvement follows from a sort-only benchmark. Selective/lazy caching and sorted-input fast paths remain untested ideas, not accepted fixes.
+
+Evidence delivered to the owner: `TS4-Cached-Scanner-Sort-Qualification.zip`, **1,657,816 bytes**, SHA-256 `295a3e86b4e10edee96ccba18e3ef02bde80deb7882c384c8b51c2335f5006a0`. Contains full report, reproduction harness, source and raw timing/allocation evidence; excludes proprietary game payloads.

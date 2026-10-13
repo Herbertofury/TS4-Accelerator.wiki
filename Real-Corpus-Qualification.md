@@ -207,3 +207,24 @@ Next: a separately controlled original-versus-batch whole-CLI comparison, includ
 Whole-process clocks include CLI startup and all preparation. Monitor CPU/guard activity are reported separately without subtraction. Exact source/binary/input and result checks passed. The candidate and baseline used matching Rust 1.85.0 release settings and no test hooks; only the intended production limits feature differed. No automatic promotion or favorable retuning follows.
 
 This result does not localize the cause of the missing gain. Resource-insertion attribution remains a diagnostic observation, not a promise that batching will help. Subsequent work must evaluate a genuinely different hypothesis and preserve these negative findings. Windows/game-loading/FPS, Client corpus and terabyte-scale claims remain unverified.
+
+
+## After the failed gates: compact-state research — 13 October 2026, 23:30 UTC
+
+The complete payload-free batching performance archive is **11,884,324 bytes**, SHA256 `066393bb7581bb43fe30b7521477b87ffa797d1a68c966e7b48e4a88f9917ac3`; independent review verified 1,828 files. The failed performance decision above remains unchanged.
+
+### Strongest new preparation hypothesis
+
+The current manifest persists complete parsed entries in package blobs and duplicates them as individually indexed resource SQL rows. Source audit found current loading/snapshot/shard consumers use package blobs or ScanReport entries; the only production SELECT of resource rows is a legacy count migration. However, repair tests, diagnostic/raw SQL consumers and historical exact-row/ID oracles make those rows a real compatibility contract. Removing them silently would be unacceptable.
+
+A proposed **separate, explicit experimental compact format** could store canonical blobs plus per-package resource-ID ranges, then provide a fully materialized baseline export when required. Original default/workspace stays available. The owned state model matched **4,524 original-SQLite synthetic comparisons plus 2,000 independent duplicate-heavy reports**, preserving canonical update order, deferred removals, opaque imported blobs, duplicates and IDs. Package/resource MAX allocation and noncanonical/custom SQL states require explicit rejection or original fallback. This is a model proof, not a native implementation or speed measurement.
+
+### Unresolved compatibility and storage gates
+
+- Lazy export cannot transparently serve arbitrary always-current raw SQLite readers or custom triggers. It must not be represented as universal compatibility.
+- A version marker alone is unsafe: the frozen opener ignores it and can create empty legacy resource tables. Tiny SQL probes showed a nonempty non-SQLite legacy-path guard rejects; a required persistent index named packages in a separately namespaced compact database blocks the exact frozen migration. Direct old opens may switch journal mode before rejecting, so failure is not byte-immutable.
+- Those guards apply only to the tested migration, not unknown future binaries. Old clean-journal Launch can return before opening SQLite, so compact mode must withhold every legacy-admissible checkpoint/launch publication. Native Rust/CLI, Windows, crash-safe publication and full namespace/rollback behavior remain unqualified.
+
+Two other source-backed directions remain: changed-library incremental metadata materialization (unchanged warm shortcuts and shard reuse already exist), and a narrowly qualified in-process resource-existence membership index. The latter needs live loading measurements and exact engine key/invalidation semantics; Mods-only metadata cannot substitute for the full game/DLC resource domain.
+
+An isolated compact-core design is being prepared. No default change, deployment, live-game acceleration, FPS gain or instant cold terabyte load is claimed.

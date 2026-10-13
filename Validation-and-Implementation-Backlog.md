@@ -9,6 +9,13 @@ Updated 13 October 2026. No current-game speedup is certified. Preserve the proj
 - [x] Audit deletion SQL/index plans and execute guarded prepared-statement reuse in an isolated source candidate. All 288 runs preserve exact outputs and the narrow synthetic point-estimate criteria pass: [[Prepared Manifest Deletion]].
 - [ ] Qualify prepared-deletion on representative copied real manifests and native Windows; retain its adverse tails and stale-control uncertainty. No automatic source/default integration.
 
+## Prepared-source validation follow-through
+
+- [x] Implement and qualify the isolated Unix/BLAKE3 report-bound core prototype: 164 tests per profile, exact-seal opt-in receipt, real membership/config mutation tests, strict identity/error handling and limited Windows-cfg checks. See [[Portable Prepared Source Proof]].
+- [ ] Close the documented remaining coverage gaps and measure added proof cost before integration.
+- [ ] Implement and natively qualify Windows root/identity/reparse behavior and immutable historical expectations for warm fallback.
+- [ ] Route every real launch through an explicitly qualified final policy after runtime readiness, with failure cleanup tests. Current production optional-fence/config-freshness gaps remain; the core prototype alone does not close them.
+
 ## Ordered work
 
 ### P0: reconcile source and establish a valid baseline

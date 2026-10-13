@@ -13,6 +13,10 @@ The delivered combined source candidate is v2: cache repair, logical writer curs
 
 Native Windows linking/execution, copied real-mod corpus, full CLI/shadow/game-load performance and FPS/1% lows remain unqualified. Exploratory synthetic intervals have no multiple-comparison correction.
 
+## Latest focused follow-through
+
+[[Decoded Vector Capacity]] and [[Capacity Compaction Control]] distinguish a confirmed memory mechanism from a failed speed remedy: 147 candidate tests per profile and the complete 864-run control remain unpromoted. [[Prepared Manifest Deletion]] preserves exact table/report/snapshot outputs across 288 runs and removes repeated SQL preparation without schema or durability changes. Its sparse paired median improvement is 5.077%, narrowly meeting the declared point-estimate criterion; the interval does not establish at least 5% throughout. Control medians meet the declared guard, not a universal nonregression guarantee. Native/game qualification is still open; combined v2 source remains unchanged.
+
 ## Supplied game build
 
 - Game executables: **1.128.90.1030**.

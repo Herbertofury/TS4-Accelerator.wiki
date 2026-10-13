@@ -10,10 +10,16 @@ Updated 13 October 2026. The goal is to improve startup, loading and frame-time 
 
 ## Further experiments, kept separate
 
-- [[NTFS Token Formatting]]: exact-format parity, one allocation instead of17 allocations plus4 reallocations in a host micro-probe; incorporated in v2, no game-speed claim.
+- [[NTFS Token Formatting]]: exact-format parity, one allocation instead of 17 allocations plus 4 reallocations in a host micro-probe; incorporated in v2, no game-speed claim.
 - [[Owned Cache Mixed Results]]: 107 tests pass and large-hit pipeline timing improves, but deletion-heavy work regresses and peak results are mixed. Not integrated.
-- [[Physical Only Staging Candidate]]: explicit optional runtime staging skip,108 Rust tests plus portable C++ checks; default legacy and Rust snapshot generation retained. Separate from v2, no measured startup gain.
+- [[Physical Only Staging Candidate]]: explicit optional runtime staging skip, 108 Rust tests plus portable C++ checks; default legacy and Rust snapshot generation retained. Separate from v2, no measured startup gain.
 - [[Journal Refresh Rust Validation]] and [[Windows Cfg Rust Checks]]: correctness and compiler evidence; final-proof and native/runtime gates remain open.
+
+## Latest measured follow-through
+
+- [[Snapshot Preparation Omission]]: separate explicit opt-in, 126 tests per profile and 108 matched preparation pairs. Largest fresh-workspace fixture was 201.1 to 186.4 ms; missing-snapshot metadata avoids a fallback. Ordinary warm results are order-sensitive, and automatic-prewarm changes prevent a total-startup claim. Default remains required.
+- [[Hash Buffer Allocation Candidate]]: 107 tests and exact removal of one redundant 1 MiB allocation per eligible hash; timing mixed, not integrated.
+- [[Deferred Cache Drop Control]]: corrected three-arm study does not establish a fix for the earlier regression and can raise peak tracked allocation; not integrated. The initial artifact-reuse run is explicitly rejected and retained.
 
 ## Start here
 

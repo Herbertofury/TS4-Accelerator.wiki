@@ -1,3 +1,83 @@
+# Combined preparation candidate v2
+
+13 October 2026. Separate source-development candidate containing exactly the frozen 97-test combined preparation source plus the reviewed NTFS token-formatting patch. The older combined artifact is unchanged. This is not a deployed mod, production merge, native Windows release, or game-speed result.
+
+## Included changes
+
+1. Durable parse-cache corruption repair with exact provenance/identity/fingerprint/encoding checks and transactional resource replacement.
+2. Logical-cursor DBPF writing with checked byte accounting, explicit flush, independent physical-length check, sync/close/rename, and exact byte-parity regressions.
+3. Exact 75-byte NTFS token formatting into one preallocated String, preserving lowercase padding, file-ID byte order and signed-USN reinterpretation.
+
+The only source difference from frozen v1 is `crates/ts4accel-core/src/file_identity.rs`, byte-exact with the separately reviewed formatter candidate. The prior cache/writer source hashes remain identical. The mixed owned-cache proposal, partial journal-refresh remediation, physical staging candidate and decoder experiments are not integrated.
+
+## Validation
+
+- 101 distinct Linux Rust 1.85.0 tests pass in debug and again in release: 87 core, 11 CLI, 3 writer integration tests. Both examples compile as test targets and contain 0 tests.
+- The total is 67 original tests + 16 cache-repair tests + 14 writer tests + 4 formatter tests. Repeated profiles do not increase the distinct count.
+- 0 failed or ignored tests in either profile.
+- Rustfmt, warnings-denied Linux all-target Clippy, and locked Linux release workspace build pass.
+- Limited Windows-cfg all-target check and warnings-denied Clippy pass using `blake3/pure` and `LIBSQLITE3_SYS_USE_PKG_CONFIG=1`.
+- Clean patch application and complete source reconstruction pass. All 103 packaged source files match the top-level manifest, without missing or extra source entries.
+
+The Windows checks use SQLite pre-generated Rust bindings and external link metadata; no native SQLite library or Windows binary was linked. They do not qualify default BLAKE3 native assembly, bundled SQLite C compilation, Windows SDK/ABI/runtime behavior, or native release readiness. Windows runtime tests executed: 0. No vendor/game software was executed.
+
+## Important inherited limitations
+
+- This candidate deliberately retains the original journal-refresh implementation. Its callers still warn and continue after refresh errors or no-certificate results, and final-fence acquisition can remain optional. The separately reviewed partial refresh remediation is not included. Do not describe v2 as having fixed those launch-freshness gaps.
+- No complete final portable inventory/config proof, immutable source-acquisition contract, open-writer protection or ABA-race solution has been added. Warm-journal/external-config coverage and full-hash proof consistency still need work.
+- Cache repair's extra fence remains non-atomic and is not rechecked at database commit. Its source-mutation helper test does not inject mutation between parser completion and wrapper verification. Existing downstream source/output proofs remain mandatory.
+- Writer failure/byte-parity tests do not replace Windows filesystem durability, atomic rename, source/temp mutation, or real copied-corpus qualification.
+- Native MSVC/NTFS, Windows-only runtime tests, C++/PowerShell gates, supported fallback behavior, copied-mod-corpus preparation, cold/warm/incremental performance, memory/tail behavior, save/content/tool parity, game loading, FPS and frame-time lows remain unrun here.
+
+## Performance scope
+
+This v2 integration received correctness/build checks only. No combined-tree timing or allocation benchmark was run. Earlier writer timings and formatter allocation counts belong to their separate qualification artifacts and must not be presented as measurements of v2 or combined into an end-to-end gain. There is no game/loading-speed claim.
+
+## Reproduce
+
+Use official Rust 1.85.0; dependencies must already be cached for offline commands. From `source/`:
+
+```sh
+cargo +1.85.0 fmt --all -- --check
+cargo +1.85.0 test --locked --offline --workspace --all-targets
+cargo +1.85.0 clippy --locked --offline --workspace --all-targets -- -D warnings
+LIBSQLITE3_SYS_USE_PKG_CONFIG=1 cargo +1.85.0 check \
+  --locked --offline --workspace --all-targets \
+  --target x86_64-pc-windows-msvc --features blake3/pure
+LIBSQLITE3_SYS_USE_PKG_CONFIG=1 cargo +1.85.0 clippy \
+  --locked --offline --workspace --all-targets \
+  --target x86_64-pc-windows-msvc --features blake3/pure -- -D warnings
+cargo +1.85.0 build --locked --offline --release --workspace
+cargo +1.85.0 test --locked --offline --release --workspace --all-targets
+```
+
+All commands in this validation used:
+
+```sh
+export CARGO_HOME=/workspace/shared/ts4-toolchains/cargo
+export RUSTUP_HOME=/workspace/shared/ts4-toolchains/rustup
+export PATH="$CARGO_HOME/bin:$PATH"
+export CARGO_TARGET_DIR=/workspace/shared/ts4-combined-preparation-v2/target
+```
+
+The combined patch applies directly to the recovered original with `git apply --check --whitespace=error` followed by `git apply`. Alternatively, the exact v1 combined patch and token-only patch are under `patches/` and apply in that order. The final reconstruction was compared across every source file.
+
+Use top-level `VALIDATED_SOURCE_MANIFEST.sha256` to verify the delivered `source/` tree. `source/SOURCE_MANIFEST.sha256` remains its historical recovered-input manifest. All logs, command exit statuses, package versions and key source/input hashes are included. Cargo.toml and Cargo.lock are unchanged.
+
+## Frozen inputs and output identity
+
+- Frozen v1 ZIP SHA-256: `4feecf36719738decbf854cb339050662c97078726db3b13bcd2bfd5b2410960`
+- Token-only patch SHA-256: `42800432377117a62f05e12b37614e12890e0658b5e1e9af4f8bc9a7ebfcfe34`
+- Combined v2 patch SHA-256: `68625c41039d7e95ec16171f89d1e49e243458c6736485403be9fdbdc86c4dbd`
+- Validated v2 source manifest SHA-256: `f6827863ccd4f73a2d5634d2352bb883a3f569fbee3d7b9a454bf3a305cf1610`
+
+`SOURCE_HASHES.json` records the exact manifest/dbpf/file_identity/journal/scanner hashes and complete reconstruction result. The source-only archive excludes compiled binaries, target directories, downloaded crates/toolchains, Python bytecode and caches; original synthetic fixtures remain. No repository push, deployment, vendor launch or change to frozen v1/standalone artifacts was performed.
+
+
+---
+
+## Historical v1 qualification
+
 # Combined Rust preparation candidate
 
 13 October 2026. Isolated integration of the validated parse-cache repair and logical-cursor DBPF writer against the recovered Cargo 0.7.0 source. This is a source-development checkpoint, not a deployed mod or Windows/game release.

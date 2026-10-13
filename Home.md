@@ -21,6 +21,8 @@ Updated 13 October 2026. The goal is to improve startup, loading and frame-time 
 - [[Hash Buffer Allocation Candidate]]: 107 tests and exact removal of one redundant 1 MiB allocation per eligible hash; timing mixed, not integrated.
 - [[Deferred Cache Drop Control]]: corrected three-arm study does not establish a fix for the earlier regression and can raise peak tracked allocation; not integrated. The initial artifact-reuse run is explicitly rejected and retained.
 
+- [[Lazy Encoded Cache Prototype]]: 143 tests per profile and limited Windows checks; 3,312 timing, 828 allocator and 192 untimed parity/fault trials. Some sparse/JSON load+scan cases improve about 30–34%, but dual-valid blob+JSON is 27.82% slower (14.21% with update+snapshot) and roughly doubles peak Rust-request accounting. The 65k-entry larger boundary and refactored eager control also show regressions. Not integrated; no game gain.
+
 ## Start here
 
 - [[Deep Binary Acceleration Targets]]: registered codecs, native I/O queue, packed tuning, resource enumeration and already-optimized collections.

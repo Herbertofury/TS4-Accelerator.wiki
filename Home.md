@@ -1,3 +1,9 @@
+## Real supplied-data checkpoint
+
+[Real Corpus Qualification](https://github.com/Herbertofury/TS4-Accelerator/wiki/Real-Corpus-Qualification) records checks of 392 original DBPF files and 350,169 resource occurrences across Simulation, Shared and Magic-Bot, with prepared-output/snapshot parity for Simulation and Magic-Bot. Client processing remains pending. No live-game speed claim.
+
+[Real Script Loading Analysis](https://github.com/Herbertofury/TS4-Accelerator/wiki/Real-Script-Loading-Analysis) identifies conditional repeated local XML parsing, linear resource-existence membership and the existing native packed-tuning/startup barriers. [Large Library Scaling Audit](https://github.com/Herbertofury/TS4-Accelerator/wiki/Large-Library-Scaling-Audit) separates repeated whole-library verification, resource-count memory and file-count costs. Actual 100k-file qualification and isolated cached-sort work are in progress; no physical-TB test is claimed.
+
 ## Latest portable-proof coverage
 
 The separate [coverage-only follow-through](https://github.com/Herbertofury/TS4-Accelerator/wiki/Portable-Prepared-Source-Proof) passes 167 distinct tests in each Linux profile. Three added tests cover real truncation, mixed-read limits, and an isolated actual cwd change. Only two test files changed; production code and launch integration are unchanged. Windows evidence remains compile-only and no speed gain is claimed. The original 164-test checkpoint is preserved below/in the linked report.

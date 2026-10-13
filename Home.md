@@ -6,7 +6,14 @@ Updated 13 October 2026. The goal is to improve startup, loading and frame-time 
 
 ## Latest executed preparation checkpoint
 
-[[Combined Rust Preparation Candidate]] combines cache repair and checked logical-cursor writing: 97 Linux tests pass in debug and release, plus formatting, warnings-denied Clippy and release build. [[Rust Writer Cursor Qualification]] records 720 byte-identical synthetic timing outputs and large/boundary cases with inconclusive tails. These are preparation measurements, not measured game-loading or FPS gains. [[Codec Caller Observability]] explains why decoder output slack cannot yet be discarded as irrelevant.
+[[Combined Rust Preparation Candidate]] v2 combines cache repair, checked logical-cursor writing and exact token formatting: 101 Linux tests pass in debug and release, plus formatting, warnings-denied Clippy, release build and limited Windows-cfg checks. Native Windows execution remains unrun. [[Rust Writer Cursor Qualification]] records 720 byte-identical synthetic timing outputs and large/boundary cases with inconclusive tails. These are preparation measurements, not measured game-loading or FPS gains. [[Codec Caller Observability]] explains why decoder output slack cannot yet be discarded as irrelevant.
+
+## Further experiments, kept separate
+
+- [[NTFS Token Formatting]]: exact-format parity, one allocation instead of17 allocations plus4 reallocations in a host micro-probe; incorporated in v2, no game-speed claim.
+- [[Owned Cache Mixed Results]]: 107 tests pass and large-hit pipeline timing improves, but deletion-heavy work regresses and peak results are mixed. Not integrated.
+- [[Physical Only Staging Candidate]]: explicit optional runtime staging skip,108 Rust tests plus portable C++ checks; default legacy and Rust snapshot generation retained. Separate from v2, no measured startup gain.
+- [[Journal Refresh Rust Validation]] and [[Windows Cfg Rust Checks]]: correctness and compiler evidence; final-proof and native/runtime gates remain open.
 
 ## Start here
 

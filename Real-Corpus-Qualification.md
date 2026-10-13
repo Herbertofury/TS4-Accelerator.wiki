@@ -144,3 +144,28 @@ Two qualification arms independently checked all **314,559 resource occurrences*
 Reviewed evidence: `TS4-Full-CLI-Negative-Result-Evidence.zip`, **1,382,677 bytes**, SHA-256 `71fa5ddf223fd940200f394337c501f52c5b65b2d9c8ae6542a37d8b3b8cbaf7`; all 430 members/CRCs validated. No proprietary payloads are redistributed. The successful preceding disk-peak pilot was a sizing/correctness run, not speed evidence.
 
 **Next investigation:** distinguish redundant work from reads protecting different source-mutation windows. No portable whole-file hash is being removed merely because another hash exists. A possible initial hash/index-read fusion has a static Simulation byte-saving ceiling below about 0.986% of modeled logical read demand; that alone does not justify claiming meaningful acceleration. Rank larger manifest, resource-count and snapshot costs using qualified phase diagnostics before another candidate.
+
+## Actual CLI attribution: resource insertion is the next target
+
+One unchanged-algorithm, instrumented CLI Build using the five supplied Simulation packages and native Resource.cfg measured **1,773.480 ms whole-process wall**. Aggregate/per-package timers, with no per-resource clocks, attribute **805.373 ms** to resource INSERT loops: **45.412% of wall** and **90.020% of manifest-update time**. This identifies work to investigate; it is not a candidate speed comparison or forecast of batching gains.
+
+| Existing operation | Diagnostic elapsed |
+|---|---:|
+| Resource INSERT loops | 805.373 ms |
+| Package UPSERT / ID SELECT / old-row DELETE | 21.915 ms |
+| Bincode serialization | 4.546 ms |
+| Commit | 62.655 ms |
+| Entire manifest update, inclusive | 894.658 ms |
+| DB destruction and adjacent stack observers | 4.413 ms |
+| Scan | 80.814 ms |
+| Snapshot preparation | 97.895 ms |
+| Shadow build / verification | 661.055 ms |
+| Final source fence | 22.533 ms |
+
+Rows include nested aggregates and must not be added as independent stages. This diagnostic preserves actual CLI database lifetime. Guard thread CPU was **24.5 ms, about 1.38% of process wall**, reported without subtraction. The cheaper guard accounts for immutable trees before execution and observes only dynamic workspace/current logs and global free space. Fourteen owned boundary/cancellation tests passed; monitoring remains sampled, not a proof of instantaneous filesystem peaks.
+
+**Correctness:** independent checking covered all 314,559 occurrences, four native output hashes, snapshot bytes, plan/configuration, and every stored historical manifest value including resource IDs, metadata/blob values and schema. Original and frozen-source pins remain unchanged.
+
+**Next candidate, correctness first:** bounded multi-row resource INSERTs, retaining the existing schema, both indexes, durability, transaction boundaries, exact 16-character uppercase instance-ID TEXT format, source ordinals and freshness fences. The baseline already reuses a prepared statement; do not claim that merely preparing SQL is a new optimization. Bind limits, tiny/empty packages, changed/unchanged/removal paths, IDs near i64::MAX and injected failure/rollback behavior require differential tests. Formatting changes, index deferral and durability reductions are outside this first candidate. No batch-insert speed result or production promotion exists yet.
+
+Reviewed evidence: `TS4-Actual-CLI-Attribution-Evidence.zip`, **583,609 bytes**, SHA-256 `746c01a723bdcedaca0918310be237a30e0b11d7c1155d35d5768c684b47536e`; all 158 members and hashes validated. No game payloads or generated package bytes are included.

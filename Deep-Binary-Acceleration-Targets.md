@@ -49,3 +49,11 @@ These are research qualification targets, not shipping patches. Repository sourc
 - [[Parse Cache Repair Rust Validation]]: 83 Linux workspace tests, including 16 repair tests, plus formatting, Clippy and release build now pass. These are actual Rust checks, not prior models; Windows/game gates remain open.
 
 - [[Codec Caller Observability]] establishes a conditional DBPF consumer that retains the full declared output length after a nonzero-result test, including -1 or a positive short result. This invalidates blanket assumptions that slack/failure writes are invisible. Runtime selection/prevalence remain unproved; do not silently change that behavior as an optimization.
+
+
+## Additional owned-work qualification, 13 October
+
+- [[Rust Writer Cursor Qualification]]: actual Rust writer, 81 tests in both profiles and 720 byte-identical synthetic timing outputs; large/buffer-boundary tails retained as inconclusive.
+- [[Combined Rust Preparation Candidate]]: cache repair plus writer, 97 debug/release tests, exact complete-source reconstruction; no Windows/game deployment.
+- [[Journal Refresh Rust Validation]]: separate 84-test correctness candidate; final portable/config proof and native behavior remain open.
+- [[Physical Shadow Snapshot Audit]]: source-backed staging/generation costs and absent physical lookup consumer; safety seal/source proofs are independent and must remain intact. This audit proposes work, not measured gains.

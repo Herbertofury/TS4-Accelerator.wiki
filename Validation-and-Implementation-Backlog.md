@@ -14,7 +14,7 @@ Updated 12 October 2026. No current-game speedup is certified. Preserve the proj
 
 ### P1: reduce loading work the accelerator owns
 
-- [ ] Compile and run the 14 isolated Rust cache-repair tests. Preserve exact corruption provenance, transaction rollback and source/database identity fencing.
+- [x] Compile and run the isolated Rust cache-repair tests on Linux: all 14 original plus 2 additional SQLite regressions pass; all 83 workspace tests, Clippy, formatting and release-profile build pass. See [[Parse Cache Repair Rust Validation]]. Windows/MSVC/NTFS, injected parser-to-wrapper mutation and game/performance gates remain open.
 - [ ] Implement lazy encoded-cache decoding with identity checks before use and full corruption fallback; include memory peaks and clone/allocation costs.
 - [ ] Verify whether physical-shadow mode can omit an unused compiled-resource snapshot without weakening any final proof.
 - [ ] Measure temporary-set elimination and writer-position work in real Rust across small, large, mixed and failure workloads.

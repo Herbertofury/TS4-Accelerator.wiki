@@ -1,3 +1,7 @@
+## Latest portable-proof coverage
+
+The separate [coverage-only follow-through](https://github.com/Herbertofury/TS4-Accelerator/wiki/Portable-Prepared-Source-Proof) passes 167 distinct tests in each Linux profile. Three added tests cover real truncation, mixed-read limits, and an isolated actual cwd change. Only two test files changed; production code and launch integration are unchanged. Windows evidence remains compile-only and no speed gain is claimed. The original 164-test checkpoint is preserved below/in the linked report.
+
 # Current build and research evidence
 
 Updated 13 October 2026. Static findings and offline tests are distinguished from live-game proof. No supplied game executable, DLL, native extension or packaged script was executed during this analysis. Full vendor binaries are not published here.

@@ -42,7 +42,7 @@ The supplied rules already enable rendering-thread options under their CPU condi
 | Frame-tail analyzer | 34 host tests, original tests retained; patch applicability checked | Isolated diagnostic candidate; no FPS gain |
 | Hook error-state preservation | 636 checks including an aggregate of 4,000 concurrent calls; -O0, -O2 and UBSan passes; independently rerun | Correctness-only candidate; native tests and overhead measurement open |
 | Atomic first-event latch tweak | 66 paired local timing observations across six workloads, concurrency semantics tests | Not promoted: mixed/regressing cases |
-| Corrupt parse-cache repair | Static patch/hash checks and SQLite transaction probes; 14 Rust tests written | Rust tests unrun; not promoted |
+| Corrupt parse-cache repair | Rust 1.85: 16 repair tests and all 83 Linux workspace tests pass; Clippy, formatting and release build pass | [[Parse Cache Repair Rust Validation]]; Windows/game/performance gates unrun; not promoted |
 | Passive runtime identity probe | 10 host tests and Python 3.7 grammar checks | Actual game/Python 3.7 execution unrun |
 | Lazy cache / work elimination | Source-backed design and cost accounting | Requires implementation/native qualification |
 

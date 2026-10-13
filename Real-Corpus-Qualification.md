@@ -228,3 +228,18 @@ A proposed **separate, explicit experimental compact format** could store canoni
 Two other source-backed directions remain: changed-library incremental metadata materialization (unchanged warm shortcuts and shard reuse already exist), and a narrowly qualified in-process resource-existence membership index. The latter needs live loading measurements and exact engine key/invalidation semantics; Mods-only metadata cannot substitute for the full game/DLC resource domain.
 
 An isolated compact-core design is being prepared. No default change, deployment, live-game acceleration, FPS gain or instant cold terabyte load is claimed.
+
+
+## Compact core native correctness — 13 October 2026, 23:55 UTC
+
+**First native stage passed; no performance or launch qualification.** The isolated default-off experimental feature passed **103 tests: 87 unchanged baseline cases and 16 experimental cases**, preceded by 14 guard tests. The actual unchanged Rust ManifestDb writer served as oracle for **2,000 deterministic report-by-report comparisons in one seeded evolving duplicate-heavy history**, plus explicit edge cases. This is not 2,000 independent histories.
+
+Complete typed diagnostic rows/IDs/schema, cache summaries, repair provenance and six-field CAS, transaction rollback, MAX/overflow gates, invalid/custom format rejection and pinned-generation materialization were checked. Only feature/module registration and new experiment files differ; 101 other existing source files, including baseline manifest/repair tests and CLI, remain byte-identical. No separate default-feature build was performed.
+
+Materialization returns a private query-only in-memory diagnostic database. There is no durable export/import, activation or publication API. Actual frozen Rust ManifestDb opening the guarded compact database rejects without creating legacy tables; that does not qualify full old-CLI clean-journal shortcuts, Windows or crash-safe workspace publication. Raw SQL/trigger transparency remains unsupported.
+
+The first execution passed after three source-review fixes; no runtime failure or retry was hidden. Phase peak 200,802,304 bytes and minimum sampled free 3,344,199,680 stayed within the 240 MiB cap and 3 GiB floor. The owned reproducible target was removed only after independent bundle/inventory checks; all source/evidence and executed binary remain archived.
+
+Evidence: compact-core-evidence.tar.gz, 2,908,263 bytes, SHA256 `a915721a95b5fda612dd4d79abe3fe0df99e705b2708f828dcf988789e3bbcb8`. Read with NEXT_STEP_REQUIRED_ADDENDUM.md, BUILD_PIN_SUPPLEMENTS.json and BUNDLE_REVIEW.json. The addendum requires a proposed terminal-range repair to start exactly at max(other surviving endpoints)+1 with identical count and ordered metadata; merely being highest is insufficient.
+
+Next proposed stage uses supplied Simulation packages for compact/report/snapshot/shadow parity in a quarantined diagnostic workspace, with sequential build-target cleanup and exact disk admission. It has not run. No real-corpus compact correctness, speedup, FPS improvement, Windows qualification or production promotion is yet claimed. Both prior full-preparation speed-test failures remain unchanged.

@@ -6,6 +6,8 @@ Updated 12 October 2026. The goal is to improve startup, loading and frame-time 
 
 ## Start here
 
+- [[Deep Binary Acceleration Targets]]: registered codecs, native I/O queue, packed tuning, resource enumeration and already-optimized collections.
+
 - [[Loading Methods 2026]]: ranked current techniques, genuine 2026 additions and three detailed primary-source research pages.
 
 - [[Current Build and Research Evidence]]: supplied game identity, native-boundary findings and tested candidate status.

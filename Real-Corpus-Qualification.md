@@ -101,3 +101,23 @@ The provisional numerical gate passes: at least one cohort improves median time 
 **Native evidence gap:** strace PTRACE_TRACEME/PTRACE_SETOPTIONS was denied with Operation not permitted; no bypass attempted. Matching logical helper traces cover range/whole-file comparisons, not parser-internal/native syscall behavior. Native Windows, full-preparation, ordinary launch and gameplay/FPS qualification remain absent. Frozen baseline/releases stay unchanged.
 
 **Next:** test a separately pinned shorter scratch lifetime to remove the measured memory overlap, then consider whole-preparation measurements. Do not transfer these speed results to an untested variant or apply 22–34% to whole-game loading.
+
+## Per-output scratch: fresh paired results and lower retention
+
+A separately pinned variant scopes retained scratch to one output, rather than the whole verifier session. Its independent correctness, logical trace and six corruption comparisons pass. The measured Simulation requested-live allocation peak is **19,794,320 bytes for both baseline and per-output**, removing the session variant's exact **2,097,152-byte** excess. Cumulative Simulation allocation requests are **85,043,722 bytes**, 7.63% above session reuse but 71.97% below the original baseline. Small/mixed requested-live peaks remain 232/92 bytes above baseline, respectively; no universal zero-regression claim is made.
+
+A fresh **60-pair / 132-call** uninstrumented trial compares baseline with per-output on the unchanged fixed cohorts. Arms are contemporaneous and interleaved, executed sequentially. Earlier session-scoped timings are historical and are not paired against this trial.
+
+| Cohort | Baseline median ms | Per-output median ms | Median reduction | Paired-ratio 95% interval |
+|---|---:|---:|---:|---:|
+| CC-small | 6.796641 | 6.340509 | 6.71% | 0.825653–1.040835 |
+| CC-mixed | 147.8446575 | 126.115924 | 14.70% | 0.830473–0.878341 |
+| Simulation | 457.8869725 | 411.116346 | 10.21% | 0.863325–0.981027 |
+
+**CC-small remains inconclusive** because its paired interval crosses 1. The other two cohorts meet the preregistered numerical gate; all tails and pairs are retained. Simulation primary process RSS medians are **33,208 → 33,146 KiB**, with overlapping ranges: no material observed regression, but no established RSS improvement. This remains warm-preconditioned Linux verifier-only evidence, not game-load or FPS proof.
+
+The independently reviewed bundle `TS4-Per-Output-Verifier-Paired-Evidence.zip` is **978,440 bytes**, SHA-256 `57d60cdc43d6016e3dbf04325901691575d98bf51097f422fa8158ea3fe17ca5`; all 419 members/CRCs validated. It includes earlier lifetime qualification, source, raw samples, pins and independent arithmetic/lineage checks. It is included in the owner's updated Accelerator analysis checkpoint. No vendor payloads are redistributed.
+
+**Important launch-path boundary:** Launch requests verification, but a successful sealed warm-launch fast path returns before `build_shadow` / `verify_shadow`. This optimization therefore targets preparation and paths that actually reach verification, not an already successful sealed warm-launch shortcut.
+
+**Next gate:** a separately budgeted, CLI-shaped fresh-preparation disk-peak pilot is being prepared. The historical profiling harness holds ManifestDb through shadow building, while actual CLI preparation drops it earlier; a new end-to-end harness must mirror the CLI lifetime. No whole-preparation speed result exists yet. Native syscall tracing, Windows, game and release qualification remain unresolved, so **no production promotion**.

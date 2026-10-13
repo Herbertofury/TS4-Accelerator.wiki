@@ -102,14 +102,16 @@ sha256sum -c VALIDATED_SOURCE_MANIFEST.sha256
 - Current-row rejection applies to the documented identity/fingerprint/encoding fields; this does not claim general multi-writer safety for ordinary misses or every possible SQLite scheduling race.
 - C++/PowerShell/native runtime gates were not rerun for this narrowly Rust-scoped patch. No game/vendor executable, injection, launch, real user Mods, save, or game data was executed or modified.
 - No end-to-end performance, memory, allocation, or game-speed measurement was performed. Corrupt encodings still remain resident until the repair scan resolves provenance. This patch is separate from lazy-cache ownership work.
-- No deployment, remote push, release packaging, or release-readiness claim is made. The attached source bundle excludes compiled binaries, downloaded dependencies, and build directories.
+- No deployment, remote push, release packaging, or release-readiness claim is made. The attached source bundle excludes compiled binaries, downloaded dependencies, build directories, __pycache__ directories, and .pyc bytecode. Packaging filters nine existing cache files without modifying them locally; its validated manifest covers exactly the 99 delivered source files.
 
 ## Key SHA-256 values
 
 - Initial candidate patch: `ea96fa573a399775a4b74f42609ebeacca2bdc03e5bd8f082fbd5beaef843f49`
 - Validated patch: `66830e42b970b79fde1cbcf89d49c0505e9630cf52f5f1cac87558351469a3b0`
 - Unchanged Cargo.lock: `fb046c90387ab76d43215604780d0c9346dbbf0231157fe96c0f1007642d435f`
-- Validated source manifest: `6669b59205879dbc81855da3c2358e047ebde0a09ce1a51ca526a4a91f433597`
+- Validated source manifest: `516240b061328f96ad44dbe8993d218dcab24f42f5ffd060206d586f5d7847bd`
 - Validated manifest.rs: `8bcc47309cd4eff7e9b60a9e99781c360984e3352e4a93230abda29081002bb1`
 - Validated repair tests: `35b1022b088f0517a20b5cff4da3f642e67e3550d2e6629f380a2e2dcfa9c09d`
 
+
+Independent follow-through: the final 83 workspace tests, formatting, warnings-denied Clippy, static patch reconstruction and source hashes were rerun successfully.

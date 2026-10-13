@@ -34,5 +34,7 @@ These are research qualification targets, not shipping patches. Repository sourc
 
 ## Implementable next-step artifacts
 
-- [[Decoder Contracts and Tests]] ranks zlib-ng, zlib-rs and libdeflate by exact contract risk and specifies 24 differential-test families. Candidate-only acceptance of malformed input is a parity failure; fallback-on-error does not solve it. Decoder tests remain unrun.
+- [[Decoder Contracts and Tests]] ranks zlib-ng, zlib-rs and libdeflate by exact contract risk and specifies 24 differential-test families. Candidate-only acceptance of malformed input is a parity failure; fallback-on-error does not solve it. Native candidate/vendor decoder tests remain unrun.
 - [[Metadata Cache Design Model]] documents an isolated value-cache model with 34 passing host tests, fresh mutable outputs, separate existence domains and generation-change rejection. No engine generation authority has been proved.
+
+- [[Host Zlib Fixture Corpus]] supplies 221 deterministic owned inputs. Host zlib 1.3.2 passed 171 expected accepts and 31 expected rejects; 19 cases are observation-only. This is not bundled-vendor or candidate equivalence, and Python does not expose the exact one-call native contract.

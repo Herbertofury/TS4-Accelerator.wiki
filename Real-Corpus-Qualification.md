@@ -186,3 +186,24 @@ Independent review approved the evidence. Sequential builds and the real CLI sta
 Evidence: qualification-bundle.tar.gz, 3,099,967 bytes, SHA256 `6a2f3228aa58093052a5e99ae478f3fe69a853bc151e1fb376741eb61845517f`. Source-manifest SHA256 `8555390b8206d5fd5e51b62bf84999bd6baa7165b27f47540bb7b3b617debc37`. Experimental Linux CLI SHA256 `0628323cba6a2ec4c4ac9cbda676f8b239e56e6a288de599df886dada0f227d6`.
 
 Next: a separately controlled original-versus-batch whole-CLI comparison, including small-package overhead. The prior verifier candidate's failed full-preparation speed gate remains valid. No current claim of faster Sims loading, FPS improvements, Windows compatibility or instant terabyte-scale loading.
+
+
+## Bounded INSERT full-CLI performance result — 13 October 2026, 23:14 UTC
+
+**Combined decision: FAILED. No demonstrated qualifying preparation gain; no promotion.** Correctness qualification above does not establish speed. A separate matched, instrument-free original-versus-batch study completed all **92 fixed calls**: four excluded qualifications, eight excluded warmups and 40 measured pairs across two workloads. All calls passed their parity and disk guards; none were dropped or rerun. Fresh application workspaces used warm source OS caches, not cold physical disk or game launches.
+
+### Five-package primary workload (314,559 resources)
+
+- Original median: **1.945524340 s**. Batch median: **2.043322412 s**. Ratio of medians: **1.050268**, about **5.03% higher** for the candidate.
+- Median paired ratio: **1.054792**; fixed 95% bootstrap interval **[0.985376, 1.099054]**. Twelve of 20 candidate pairs were slower; all tails remain, including the roughly 4.03 s candidate observation.
+- Preregistered gain gate required ratio of medians <= 0.95 and paired upper bound < 1. Both requirements failed. The interval includes no change, so this is not proof of a statistically clear regression. It is a failure to demonstrate the required gain.
+
+### Two-small-package overhead workload (286 resources)
+
+- Original median: **19.707630 ms**. Batch median: **21.820783 ms**; ratio **1.107225**, difference of medians **+2.113154 ms**.
+- Median paired ratio **0.939334**, 95% interval **[0.773109, 1.177139]**; nine of 20 pairs slower; median paired difference **-1.081260 ms**. Opposite paired/unpaired point estimates and the wide interval mean this is noisy and inconclusive.
+- The prespecified bounded overhead screen (ratio <= 1.03, paired upper <= 1.05) was **not passed**. It was never a proof of zero regression.
+
+Whole-process clocks include CLI startup and all preparation. Monitor CPU/guard activity are reported separately without subtraction. Exact source/binary/input and result checks passed. The candidate and baseline used matching Rust 1.85.0 release settings and no test hooks; only the intended production limits feature differed. No automatic promotion or favorable retuning follows.
+
+This result does not localize the cause of the missing gain. Resource-insertion attribution remains a diagnostic observation, not a promise that batching will help. Subsequent work must evaluate a genuinely different hypothesis and preserve these negative findings. Windows/game-loading/FPS, Client corpus and terabyte-scale claims remain unverified.

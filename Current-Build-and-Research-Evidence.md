@@ -1,6 +1,6 @@
 # Current build and research evidence
 
-Updated 12 October 2026. Static findings and offline tests are distinguished from live-game proof. No supplied game executable, DLL, native extension or packaged script was executed during this analysis. Full vendor binaries are not published here.
+Updated 13 October 2026. Static findings and offline tests are distinguished from live-game proof. No supplied game executable, DLL, native extension or packaged script was executed during this analysis. Full vendor binaries are not published here.
 
 ## Supplied game build
 
@@ -43,6 +43,10 @@ The supplied rules already enable rendering-thread options under their CPU condi
 | Hook error-state preservation | 636 checks including an aggregate of 4,000 concurrent calls; -O0, -O2 and UBSan passes; independently rerun | Correctness-only candidate; native tests and overhead measurement open |
 | Atomic first-event latch tweak | 66 paired local timing observations across six workloads, concurrency semantics tests | Not promoted: mixed/regressing cases |
 | Corrupt parse-cache repair | Rust 1.85: 16 repair tests and all 83 Linux workspace tests pass; Clippy, formatting and release build pass | [[Parse Cache Repair Rust Validation]]; Windows/game/performance gates unrun; not promoted |
+| Checked logical-cursor writer | 81 tests in both profiles; 720 timed outputs byte-identical; original/checked/candidate arms retained | [[Rust Writer Cursor Qualification]]; synthetic preparation improvement, large/boundary tails inconclusive |
+| Combined cache + writer | 97 tests in both debug and release; fmt, Clippy and release build pass; exact full-tree patch reconstruction | [[Combined Rust Preparation Candidate]]; Linux source candidate, no deployment/game-gain claim |
+| zlib-ng 2.3.3 | 3,276 fresh checks, 108 reset checks, 1,296 timing batches | [[Zlib ng Qualification]] and [[Decoder Synthetic Benchmarks]]; tiny-call regressions and generic output-slack differences retained |
+| Codec caller trace | 28 bounded static ranges; reproducible hash/instruction checks | [[Codec Caller Observability]]; requested capacity can remain exposed after short/nonzero decode, conditional static evidence |
 | Passive runtime identity probe | 10 host tests and Python 3.7 grammar checks | Actual game/Python 3.7 execution unrun |
 | Lazy cache / work elimination | Source-backed design and cost accounting | Requires implementation/native qualification |
 

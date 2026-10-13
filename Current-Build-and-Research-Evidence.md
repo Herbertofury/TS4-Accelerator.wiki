@@ -2,6 +2,17 @@
 
 Updated 13 October 2026. Static findings and offline tests are distinguished from live-game proof. No supplied game executable, DLL, native extension or packaged script was executed during this analysis. Full vendor binaries are not published here.
 
+## Latest preparation qualification, 13 October
+
+The delivered combined source candidate is v2: cache repair, logical writer cursor and exact token formatting; 101 tests pass in debug/release with limited Windows-cfg checks. Separate experiments do not silently enter that source.
+
+- [[Lazy Encoded Cache Prototype]]: 143 tests in each profile, limited Windows-cfg check/Clippy, 3,312 timing processes, 828 allocator and 192 parity/fault controls. Some synthetic cache-path gains coexist with dual-encoding +27.82% load+scan and +14.21% larger-boundary regressions, roughly doubled peak logical Rust allocation, a 65k-entry regression and refactored-eager signal. Not promoted. Full tables, adverse tails and methodology are published.
+- [[Snapshot Preparation Omission]]: explicit opt-in separate branch, 126 tests and 108 pairs. Preparation-only savings do not establish game-startup savings because automatic prewarm work can shift.
+- [[Hash Buffer Allocation Candidate]]: one fewer redundant 1 MiB allocation per eligible hash, 107 tests; mixed timing, not integrated.
+- [[Deferred Cache Drop Control]]: corrected three-arm results do not resolve regressions; rejected original artifact-reuse run retained.
+
+Native Windows linking/execution, copied real-mod corpus, full CLI/shadow/game-load performance and FPS/1% lows remain unqualified. Exploratory synthetic intervals have no multiple-comparison correction.
+
 ## Supplied game build
 
 - Game executables: **1.128.90.1030**.

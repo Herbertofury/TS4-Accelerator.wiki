@@ -72,3 +72,16 @@ Require repeatable improvement of a predeclared meaningful endpoint, no material
 Offline analysis and isolated candidates are available; native build/current-game qualification remains open. The most actionable near-term performance bet is redundant-work elimination plus correct incremental loading, then targeted gameplay work guided by actual stall evidence. Publishing this backlog does not merge candidate code or certify compatibility.
 
 See [[Home]] and [[Current Build and Research Evidence]].
+
+
+## Deep-binary qualification follow-through
+
+See [[Deep Binary Acceleration Targets]] and its three evidence pages.
+
+- [ ] Measure registered zlib/RefPack selection, bytes, results and critical-path time; compare alternative zlib decoders only after preserving stream-end/trailing-input, actual-output, error and allocation contracts.
+- [ ] Establish repeated-query rates and coherent metadata generations before caching enumeration or existence results; preserve fresh mutable Keys, branch-specific ordering and callback return effects.
+- [ ] Attribute DBPF cache misses, queue waits and actual backend threads; account for existing priority and conditional offset ordering before adding scheduling.
+- [ ] Measure packed tuning validation, wrapper creation and lazy string-cache misses separately from text parsing.
+- [ ] Treat native smaller-dictionary intersection and cached frozendict hashing as already optimized until evidence identifies remaining cost.
+
+Static locators are not an allowlist or validated live hook API. Offline model tests are not engine equivalence or performance results.

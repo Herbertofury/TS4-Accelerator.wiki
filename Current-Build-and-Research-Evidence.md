@@ -17,6 +17,10 @@ Native Windows linking/execution, copied real-mod corpus, full CLI/shadow/game-l
 
 [[Decoded Vector Capacity]] and [[Capacity Compaction Control]] distinguish a confirmed memory mechanism from a failed speed remedy: 147 candidate tests per profile and the complete 864-run control remain unpromoted. [[Prepared Manifest Deletion]] preserves exact table/report/snapshot outputs across 288 runs and removes repeated SQL preparation without schema or durability changes. Its sparse paired median improvement is 5.077%, narrowly meeting the declared point-estimate criterion; the interval does not establish at least 5% throughout. Control medians meet the declared guard, not a universal nonregression guarantee. Native/game qualification is still open; combined v2 source remains unchanged.
 
+## Prepared-source proof prototype
+
+[[Portable Prepared Source Proof]]: 164 tests per Linux profile (101 inherited, 63 additions), formatting/Clippy/release and limited Windows-cfg checks. Exact source reconstruction is verified. The opt-in receipt uses the same validated seal bytes, while old callers perform no new receipt hashing/copying. Capture preserves an immutable report baseline; complete real discovery happens during validation. Unsupported native evidence never becomes success. This is not deployed, does not fix the current CLI's optional final fence, and adds unmeasured directory-walk/full-hash cost. Missing planned coverage and demonstrated observation limits are documented.
+
 ## Supplied game build
 
 - Game executables: **1.128.90.1030**.

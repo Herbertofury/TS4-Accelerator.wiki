@@ -1,6 +1,6 @@
 # Validation and implementation backlog
 
-Updated 12 October 2026. No current-game speedup is certified. Preserve the project invariant: improve performance and startup speed alongside work without losing capabilities, visual quality, simulation correctness, content or compatibility.
+Updated 13 October 2026. No current-game speedup is certified. Preserve the project invariant: improve performance and startup speed alongside work without losing capabilities, visual quality, simulation correctness, content or compatibility.
 
 ## Ordered work
 
@@ -17,7 +17,9 @@ Updated 12 October 2026. No current-game speedup is certified. Preserve the proj
 - [x] Compile and run the isolated Rust cache-repair tests on Linux: all 14 original plus 2 additional SQLite regressions pass; all 83 workspace tests, Clippy, formatting and release-profile build pass. See [[Parse Cache Repair Rust Validation]]. Windows/MSVC/NTFS, injected parser-to-wrapper mutation and game/performance gates remain open.
 - [ ] Implement lazy encoded-cache decoding with identity checks before use and full corruption fallback; include memory peaks and clone/allocation costs.
 - [ ] Verify whether physical-shadow mode can omit an unused compiled-resource snapshot without weakening any final proof.
-- [ ] Measure temporary-set elimination and writer-position work in real Rust across small, large, mixed and failure workloads.
+- [x] Qualify actual Rust writer-position elimination on synthetic small, large, mixed and failure workloads: 81 writer-only tests in both profiles, 720 timed byte-identical outputs, retained large/boundary tail uncertainty. See [[Rust Writer Cursor Qualification]].
+- [x] Combine cache repair and writer in a separate source candidate: 97 debug and release tests, formatting, Clippy and release build pass. See [[Combined Rust Preparation Candidate]].
+- [ ] Measure combined end-to-end preparation on representative copied content, including memory, cold/warm state, tails and Windows filesystem behavior. Temporary-set elimination remains separate work.
 - [ ] Keep Dirty/Uncertain outcomes explicit. Complete journal or portable final proof; do not silently turn proof failure into unchanged success.
 - [ ] Measure total launch preparation, game loading and observable interactivity separately. Include first build, unchanged reuse and incremental content changes.
 

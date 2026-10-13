@@ -2,6 +2,13 @@
 
 Updated 13 October 2026. No current-game speedup is certified. Preserve the project invariant: improve performance and startup speed alongside work without losing capabilities, visual quality, simulation correctness, content or compatibility.
 
+## Latest completed controls and remaining gates
+
+- [x] Measure actual decoded/cloned/moved vector capacity in debug/release with exact binary/JSON parity: [[Decoded Vector Capacity]].
+- [x] Run the predeclared 16-shape capacity-only control: 147 tests per profile, 864 timings, 288 allocator and 54 parity/fault trials. Peak recovers, speed remedy unsupported. Do not promote: [[Capacity Compaction Control]].
+- [x] Audit deletion SQL/index plans and execute guarded prepared-statement reuse in an isolated source candidate. All 288 runs preserve exact outputs and the narrow synthetic point-estimate criteria pass: [[Prepared Manifest Deletion]].
+- [ ] Qualify prepared-deletion on representative copied real manifests and native Windows; retain its adverse tails and stale-control uncertainty. No automatic source/default integration.
+
 ## Ordered work
 
 ### P0: reconcile source and establish a valid baseline

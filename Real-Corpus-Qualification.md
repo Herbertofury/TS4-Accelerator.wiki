@@ -64,13 +64,13 @@ Random 100,000-item same-priority/depth sorting improved from **544.1 to 69.5 ms
 
 Evidence delivered to the owner: `TS4-Cached-Scanner-Sort-Qualification.zip`, **1,657,816 bytes**, SHA-256 `295a3e86b4e10edee96ccba18e3ef02bde80deb7882c384c8b51c2335f5006a0`. Contains full report, reproduction harness, source and raw timing/allocation evidence; excludes proprietary game payloads.
 
-## Verifier scratch reuse: correctness checkpoint, timing pending
+## Verifier scratch reuse: correctness checkpoint
 
 October 13, 2026: an isolated candidate retains two bounded buffers across resource comparisons within one verifier invocation, instead of allocating two for every resource. It preserves verification fences, reads, seek order, chunk sizes and error behavior in the tested cases. **102 workspace tests, 192 fault/trace parity cases, fmt and warnings-denied Clippy pass.** Independent review covered huge lengths, same-file handle ordering, partial errors and buffer reuse; equivalence under allocation failure is not established. Frozen source and release binaries remain unchanged.
 
 On the audited Magic-Bot metadata, baseline buffer requests total **62,242 allocations and 4.155 GB cumulative requested bytes per verification pass**; retained scratch needs at most **2 MiB**. This is allocation-volume arithmetic, not peak-memory reduction or elapsed-time acceleration. A separate bounded allocator demonstration measured **32 allocations / 0 reallocations / 6,316,268 cumulative bytes** versus **2 allocations / 6 reallocations / 2,105,424 cumulative bytes**; both reached **2 MiB peak requested live bytes** and zero live on return.
 
-A separate proposed verifier-only experiment covers the retained eight-small-CC, nine-mixed-CC and five-Simulation-package cohorts: 20 balanced randomized AB/BA pairs each, all raw results retained, warm OS cache/fresh processes, independent correctness checks, and separate allocation/RSS observation. Timing remains unreported until the preregistered gates and measurements complete. No preparation, launch or FPS gain is claimed.
+A separate proposed verifier-only experiment covers the retained eight-small-CC, nine-mixed-CC and five-Simulation-package cohorts: 20 balanced randomized AB/BA pairs each, all raw results retained, warm OS cache/fresh processes, independent correctness checks, and separate allocation/RSS observation. The completed verifier-only timings are reported below; this paragraph preserves the earlier correctness checkpoint. No preparation, launch or FPS gain is claimed.
 
 ## Client streaming audit readiness and acquisition limit
 
@@ -79,3 +79,25 @@ The Client.zip transfer was initiated once, but the browser download event timed
 The owned streaming parser is prepared and independently reviewed: **22 unit/adversarial tests plus two tiny real-file parity checks**. ZIP64/central-directory allocation guards, malformed extents, missing selections, corrupt Deflate errors, input/output alias protection and output budget reservations were tested. It performs bounded sequential member reads without extraction or prepared shadows. Outer ZIP CRC checks do not verify inner resource codecs. The new prospective streaming phase has a **3 GiB free-space floor, 512 MiB staging envelope and 4 GiB RSS ceiling**; historical file-count budgets are unchanged.
 
 **Priority order:** establish a trustworthy way to avoid redundant whole-library I/O; bound memory by resource count as well as file count; measure actual game registration/asset demand; then consider conditional XML/list-membership changes. Client metadata may refine asset distributions but cannot prove the native startup critical path. Rust itself is not a performance result.
+
+## Verifier scratch reuse: completed real-input timings
+
+**Experimental; not promoted.** All **60 measured pairs / 132 total calls including warmups** completed. Each cohort had 20 preregistered balanced randomized AB/BA pairs, warm OS preconditioning and a fresh process per call. Timers covered the entire verifier, not only buffer allocation; fixture setup, warm preconditioning and process startup were outside the verifier timer.
+
+| Cohort | Packages / resources | Baseline median | Candidate median | Median time reduction | Paired-median ratio 95% bootstrap interval |
+|---|---:|---:|---:|---:|---:|
+| CC-small | 8 / 202 | 7.0768 ms | 4.6779 ms | 33.90% | 0.5961–0.6897 |
+| CC-mixed | 9 / 261 | 152.4805 ms | 118.9853 ms | 21.97% | 0.7354–0.8521 |
+| Simulation | 5 / 314,559 | 387.1876 ms | 372.1908 ms | 3.87% | 0.9322–0.9650 |
+
+Intervals describe median paired candidate/baseline ratios, not ratios of separate arm medians. Bootstrap used 10,000 fixed-seed resamples. They describe repeatability on this shared Linux host, not Windows, physical-cold storage or game loading. All tails remain, including a 976.795 ms mixed baseline call. Candidate was slower in 1/20 small-CC, 2/20 mixed-CC and 3/20 Simulation pairs. No samples were dropped or replaced.
+
+The provisional numerical gate passes: at least one cohort improves median time by >=5% with upper paired interval below1, and none regresses median time by >5%. Simulation alone does not meet the5%median threshold.
+
+**Correctness:** independent ordered resource/metadata/stored-and-decoded-payload checks passed in every cohort. Input/output hashes and frozen103-file source manifest remained unchanged. Measurement source passed88release core tests plus3writer differential tests, expanded197focused comparisons and6full-verifier fault cases; formatting/Clippy passed. The original candidate102workspace tests and192focused cases remain a separate earlier checkpoint.
+
+**Tradeoff:** Simulation peak requested-live allocation rises about2MiB (19.79→21.89decimalMB); processRSS rises roughly2.5MiB. Fewer allocations do not automatically imply lower peak memory.
+
+**Native evidence gap:** strace PTRACE_TRACEME/PTRACE_SETOPTIONS was denied with Operation not permitted; no bypass attempted. Matching logical helper traces cover range/whole-file comparisons, not parser-internal/native syscall behavior. Native Windows, full-preparation, ordinary launch and gameplay/FPS qualification remain absent. Frozenbaseline/releases stay unchanged.
+
+**Next:** test a separately pinned shorter scratch lifetime to remove the measured memory overlap, then consider whole-preparation measurements. Do not transfer these speed results to an untested variant or apply22–34%to whole-game loading.

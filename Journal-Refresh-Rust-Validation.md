@@ -2,6 +2,10 @@
 
 13 October 2026. Isolated Linux x86_64 correctness validation with official Rust 1.85.0. This is a qualified source-development proposal, not merge approval, a Windows release, deployment, or a complete safe-launch fix.
 
+## Subsequent compiler-only Windows check
+
+[[Windows Cfg Rust Checks]] now records successful fresh baseline and refresh Windows-target all-target Rust typechecks, using BLAKE3 pure and SQLite external-binding configuration. This supersedes the earlier unrun Windows-cfg status only. Default native dependency compilation, linking, all Windows tests and runtime behavior remain unqualified. Windows-cfg Clippy fails on the same pre-existing format_collect lint in both trees; no suppression was used.
+
 ## Results
 
 - First unformatted candidate run: all 84 workspace tests passed.

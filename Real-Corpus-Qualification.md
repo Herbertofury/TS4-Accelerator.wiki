@@ -92,12 +92,12 @@ The owned streaming parser is prepared and independently reviewed: **22 unit/adv
 
 Intervals describe median paired candidate/baseline ratios, not ratios of separate arm medians. Bootstrap used 10,000 fixed-seed resamples. They describe repeatability on this shared Linux host, not Windows, physical-cold storage or game loading. All tails remain, including a 976.795 ms mixed baseline call. Candidate was slower in 1/20 small-CC, 2/20 mixed-CC and 3/20 Simulation pairs. No samples were dropped or replaced.
 
-The provisional numerical gate passes: at least one cohort improves median time by >=5% with upper paired interval below1, and none regresses median time by >5%. Simulation alone does not meet the5%median threshold.
+The provisional numerical gate passes: at least one cohort improves median time by >=5% with upper paired interval below 1, and none regresses median time by >5%. Simulation alone does not meet the 5% median threshold.
 
-**Correctness:** independent ordered resource/metadata/stored-and-decoded-payload checks passed in every cohort. Input/output hashes and frozen103-file source manifest remained unchanged. Measurement source passed88release core tests plus3writer differential tests, expanded197focused comparisons and6full-verifier fault cases; formatting/Clippy passed. The original candidate102workspace tests and192focused cases remain a separate earlier checkpoint.
+**Correctness:** independent ordered resource/metadata/stored-and-decoded-payload checks passed in every cohort. Input/output hashes and frozen 103-file source manifest remained unchanged. Measurement source passed 88 release core tests plus 3 writer differential tests, expanded 197 focused comparisons and 6 full-verifier fault cases; formatting/Clippy passed. The original candidate 102 workspace tests and 192 focused cases remain a separate earlier checkpoint.
 
-**Tradeoff:** Simulation peak requested-live allocation rises about2MiB (19.79→21.89decimalMB); processRSS rises roughly2.5MiB. Fewer allocations do not automatically imply lower peak memory.
+**Tradeoff:** Simulation peak requested-live allocation rises about 2 MiB (19.79→21.89 decimal MB); process RSS rises roughly 2.5 MiB. Fewer allocations do not automatically imply lower peak memory.
 
-**Native evidence gap:** strace PTRACE_TRACEME/PTRACE_SETOPTIONS was denied with Operation not permitted; no bypass attempted. Matching logical helper traces cover range/whole-file comparisons, not parser-internal/native syscall behavior. Native Windows, full-preparation, ordinary launch and gameplay/FPS qualification remain absent. Frozenbaseline/releases stay unchanged.
+**Native evidence gap:** strace PTRACE_TRACEME/PTRACE_SETOPTIONS was denied with Operation not permitted; no bypass attempted. Matching logical helper traces cover range/whole-file comparisons, not parser-internal/native syscall behavior. Native Windows, full-preparation, ordinary launch and gameplay/FPS qualification remain absent. Frozen baseline/releases stay unchanged.
 
-**Next:** test a separately pinned shorter scratch lifetime to remove the measured memory overlap, then consider whole-preparation measurements. Do not transfer these speed results to an untested variant or apply22–34%to whole-game loading.
+**Next:** test a separately pinned shorter scratch lifetime to remove the measured memory overlap, then consider whole-preparation measurements. Do not transfer these speed results to an untested variant or apply 22–34% to whole-game loading.

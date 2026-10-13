@@ -38,3 +38,5 @@ These are research qualification targets, not shipping patches. Repository sourc
 - [[Metadata Cache Design Model]] documents an isolated value-cache model with 34 passing host tests, fresh mutable outputs, separate existence domains and generation-change rejection. No engine generation authority has been proved.
 
 - [[Host Zlib Fixture Corpus]] supplies 221 deterministic owned inputs. Host zlib 1.3.2 passed 171 expected accepts and 31 expected rejects; 19 cases are observation-only. This is not bundled-vendor or candidate equivalence, and Python does not expose the exact one-call native contract.
+
+- [[Native System Zlib Reference]] runs the exact one-call pattern on installed Linux zlib 1.3.1: 546 cases pass across three harness builds and an independent rerun, including native zero-capacity, guard controls and allocation failures. Failure writes beyond reported total_out were observed. Windows/vendor/candidate parity remains untested.

@@ -29,6 +29,10 @@ Updated 13 October 2026. The goal is to improve startup, loading and frame-time 
 - [[Capacity Compaction Control]]: 147 tests per profile, 864 timings, 288 allocator controls and 54 parity/fault trials. Compaction recovers peak allocation but does not fix the timing regression; adverse cases remain. Not promoted.
 - [[Prepared Manifest Deletion]]: guarded reuse of two DELETE statements narrowly meets the declared synthetic criteria across 288 runs. Sparse preparation medians 789.7 to 746.6 ms; paired median −5.077%, exploratory interval −6.672% to −0.939%. Exact outputs pass, but adverse control tails and native qualification remain open. Separate source candidate; no default integration or game-speed claim.
 
+## Safer prepared-source validation prototype
+
+[[Portable Prepared Source Proof]] adds an isolated, report-bound observed-equality API: two complete membership/config/root passes plus fresh expected-scheme file identities. All 164 Linux tests pass in debug/release, with limited Windows-cfg checks. Actual proof support is Unix/BLAKE3 only. It detects tested persistent inventory/config changes but deliberately cannot guarantee atomic snapshots, ABA or late-write detection. Existing production launch routing remains unchanged; added I/O cost is unmeasured.
+
 ## Start here
 
 - [[Deep Binary Acceleration Targets]]: registered codecs, native I/O queue, packed tuning, resource enumeration and already-optimized collections.

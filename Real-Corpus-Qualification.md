@@ -289,3 +289,12 @@ The failed evidence is retained with SHA256 `2641eb39c40941b614aa6be5409eab6e85b
 The current 105-file endpoint source snapshot was independently acquired and hash-verified on Windows through an unmodified supported Linux-side Library helper, retaining actual file/version metadata. Safe archive inspection covered 280 entries and 13,478,489 extracted bytes. The existing older local DLL was not loaded. Current Windows planning uses installed Rust/Cargo 1.99.0 and MSVC 19.44.35228.0, so it is a separate toolchain qualification, not reproduction of Linux Rust 1.85.0 results. Static cfg inspection predicts 107 Windows cases (86 baseline, 21 experimental); no Windows tests have run.
 
 Native Windows execution still requires 37 missing locked crate archives, an independently reviewed isolated registry-acquisition plan, and Windows-specific process-tree/disk controls. Only official registry sources with lockfile checksums are proposed. No dependency fetch, compiler run, DLL injection, game launch or profile modification has occurred in this Windows phase. Real game loading and frame-time gains remain unverified.
+
+
+## Post-Apex execution hold and preserved correction — 14 October 2026, 02:55 UTC
+
+At the owner’s request, the Windows test-readiness task has stopped. The full Accelerator build/run is deferred until Apex is fully built and the owner authorizes that phase. The verified Windows source and evidence remain preserved; its unfinished guard draft must not be executed. No Windows dependency fetch, compilation or tests occurred.
+
+The separate cloud control correction is preserved as a source-only, independently reviewed v2 checkpoint. It plans 54 cases, eight direct tiny fixtures and one fixed grandchild, addressing rejected JSON result clearing, bounded process discovery, serialized ownership/reaping, survivor checks and final evidence accounting. **No v2 control tests, production comparison build or benchmark ran.** Earlier failed evidence and frozen production v1 remain unchanged. Combined retained first-attempt and v2 storage is 880,640 bytes within the 2 MiB allowance.
+
+Pins: test manifest SHA256 `dfc9e19a3ef2bbb10757c6d6dc74c6ef89283bcd9dd94d751534b780186e5b68`; corrected snapshot SHA256 `32ec71051d05f8c4d3fdc1c78330016a592d84aba42b837ae359241981842217`; independent source review SHA256 `27960d13811c0b68c8438af1c359dd297e718c446d0577f1ffd4b217f3adf86d`. Source review is not a runtime pass. Execution remains held; fresh authorization, environmental admission and validation are required before resumption.

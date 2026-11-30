@@ -1,3 +1,5 @@
+> **Historical research retained from the prior live Wiki.** This page preserves its original findings, experiments and limitations; it does not certify the 0.7.1-dev.1 candidate. See [Development Checkpoint](https://github.com/Herbertofury/TS4-Accelerator/wiki/Development-Checkpoint) for current source lineage and open acceptance gates.
+
 # Isolated hash-buffer allocation candidate
 
 13 October 2026. Based on the frozen 101-test combined preparation v2 source. This candidate removes only the redundant outer `BufReader` from the content-hash path selected by a size hint above 4096 bytes. The small-hint branch and the 1 MiB hashing scratch remain unchanged. It is separate from v2; no integration, deployment, native Windows release, or game-loading claim is made.

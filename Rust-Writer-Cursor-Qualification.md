@@ -1,3 +1,5 @@
+> **Historical research retained from the prior live Wiki.** This page preserves its original findings, experiments and limitations; it does not certify the 0.7.1-dev.1 candidate. See [Development Checkpoint](https://github.com/Herbertofury/TS4-Accelerator/wiki/Development-Checkpoint) for current source lineage and open acceptance gates.
+
 # Actual Rust DBPF writer: isolated logical-cursor candidate
 
 13 October 2026. Source-development qualification on Linux x86_64 with Rust 1.85.0. This is not a Windows release, deployed mod, game-loading benchmark, or FPS result. The recovered source and other optimization candidates remain unchanged. This candidate is not merged with the separately validated parse-cache repair.

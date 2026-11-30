@@ -1,3 +1,5 @@
+> **Historical research retained from the prior live Wiki.** This page preserves its original findings, experiments and limitations; it does not certify the 0.7.1-dev.1 candidate. See [Development Checkpoint](https://github.com/Herbertofury/TS4-Accelerator/wiki/Development-Checkpoint) for current source lineage and open acceptance gates.
+
 # Loading research: cache retrieval and profile-guided builds
 
 Research date: 12 October 2026. Primary-source research plus inspection of the separately recovered Cargo 0.7.0 checkpoint. No compiler installation, native game execution, production change or measured TS4 speedup. These recommendations complement, rather than replace, the I/O and game-engine reports.

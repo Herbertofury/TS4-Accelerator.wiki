@@ -1,3 +1,5 @@
+> **Historical research retained from the prior live Wiki.** This page preserves its original findings, experiments and limitations; it does not certify the 0.7.1-dev.1 candidate. See [Development Checkpoint](https://github.com/Herbertofury/TS4-Accelerator/wiki/Development-Checkpoint) for current source lineage and open acceptance gates.
+
 # Deep binary acceleration targets
 
 Static investigation of the supplied 1.128.90.1030 game build, 12 October 2026. Simulation SHA-256: `dd3dc6a36b026fe5b162502646ff0f7c4fe7b8d8074bc867e33bdf9bb3bd1f80`. No vendor code was executed, no engine hooks were enabled, and no game-speed gain has been measured.

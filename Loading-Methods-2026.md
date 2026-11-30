@@ -1,3 +1,5 @@
+> **Historical research retained from the prior live Wiki.** This page preserves its original findings, experiments and limitations; it does not certify the 0.7.1-dev.1 candidate. See [Development Checkpoint](https://github.com/Herbertofury/TS4-Accelerator/wiki/Development-Checkpoint) for current source lineage and open acceptance gates.
+
 # Best loading methods to investigate in 2026
 
 Research cutoff: **12 October 2026**. This is a scoped primary-source survey, not an exhaustive claim or a benchmark. It builds on the existing research and labels repeated methods honestly. No external code was installed or run; no TS4 speedup is established.

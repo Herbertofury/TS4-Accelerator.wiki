@@ -1,3 +1,5 @@
+> **Historical research retained from the prior live Wiki.** This page preserves its original findings, experiments and limitations; it does not certify the 0.7.1-dev.1 candidate. See [Development Checkpoint](https://github.com/Herbertofury/TS4-Accelerator/wiki/Development-Checkpoint) for current source lineage and open acceptance gates.
+
 # Immutable resource-key snapshot cache: offline design model
 
 **This is a standalone design/model experiment. It is not an engine adapter, monkey patch, production optimization or demonstration of TS4 speedup.** It uses Python standard library only and synthetic inputs. It neither imports nor executes vendor code. Its `MutableKey` is an ordinary Python dataclass, not TS4's host Key, allocator or ABI.

@@ -1,3 +1,5 @@
+> **Historical research retained from the prior live Wiki.** This page preserves its original findings, experiments and limitations; it does not certify the 0.7.1-dev.1 candidate. See [Development Checkpoint](https://github.com/Herbertofury/TS4-Accelerator/wiki/Development-Checkpoint) for current source lineage and open acceptance gates.
+
 # TS4 Accelerator: game-engine loading methods current in 2026
 
 Research cutoff: 12 October 2026. Public primary-source research and reading of the two prior Accelerator reports only. No researched software or game was installed, compiled, benchmarked, injected, or run; no game files or settings were changed. Proposed experiments below have **not** been performed.

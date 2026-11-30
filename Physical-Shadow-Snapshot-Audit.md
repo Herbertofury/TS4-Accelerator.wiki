@@ -1,3 +1,5 @@
+> **Historical research retained from the prior live Wiki.** This page preserves its original findings, experiments and limitations; it does not certify the 0.7.1-dev.1 candidate. See [Development Checkpoint](https://github.com/Herbertofury/TS4-Accelerator/wiki/Development-Checkpoint) for current source lineage and open acceptance gates.
+
 # Physical-shadow snapshot: avoidable-work audit
 
 Read-only audit, 13 October 2026, of `ts4-combined-rust-validation/source`. Exact source hashes and a reproducible reference inventory accompany this report. No source edits, compilation, benchmarks, vendor execution, new dependencies or private-route activation occurred.

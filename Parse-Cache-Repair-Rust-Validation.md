@@ -1,3 +1,5 @@
+> **Historical research retained from the prior live Wiki.** This page preserves its original findings, experiments and limitations; it does not certify the 0.7.1-dev.1 candidate. See [Development Checkpoint](https://github.com/Herbertofury/TS4-Accelerator/wiki/Development-Checkpoint) for current source lineage and open acceptance gates.
+
 # Parse-cache repair Rust validation
 
 13 October 2026, Linux x86_64. This is an isolated source-development candidate, not a native Windows release, deployed change, or game/performance result.

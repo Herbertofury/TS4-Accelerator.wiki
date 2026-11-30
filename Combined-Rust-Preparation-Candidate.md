@@ -1,3 +1,5 @@
+> **Historical research retained from the prior live Wiki.** This page preserves its original findings, experiments and limitations; it does not certify the 0.7.1-dev.1 candidate. See [Development Checkpoint](https://github.com/Herbertofury/TS4-Accelerator/wiki/Development-Checkpoint) for current source lineage and open acceptance gates.
+
 # Combined preparation candidate v2
 
 13 October 2026. Separate source-development candidate containing exactly the frozen 97-test combined preparation source plus the reviewed NTFS token-formatting patch. The older combined artifact is unchanged. This is not a deployed mod, production merge, native Windows release, or game-speed result.

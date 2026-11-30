@@ -1,3 +1,5 @@
+> **Historical research retained from the prior live Wiki.** This page preserves its original findings, experiments and limitations; it does not certify the 0.7.1-dev.1 candidate. See [Development Checkpoint](https://github.com/Herbertofury/TS4-Accelerator/wiki/Development-Checkpoint) for current source lineage and open acceptance gates.
+
 # Large-library source audit: frozen combined v2
 
 2026-10-13. Read-only source investigation; no source edits, builds, new performance runs, game execution, or promotion. Root: `accelerator-recovery/combined-v2/source`. References below are relative to that root; abbreviated core files are under `crates/ts4accel-core/src/`. Reviewed the real-corpus plan and previous owned/lazy-cache, capacity, prepared-deletion, physical-only staging/omission, and portable-proof findings first.

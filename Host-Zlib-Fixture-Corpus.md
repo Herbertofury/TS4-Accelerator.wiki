@@ -1,3 +1,5 @@
+> **Historical research retained from the prior live Wiki.** This page preserves its original findings, experiments and limitations; it does not certify the 0.7.1-dev.1 candidate. See [Development Checkpoint](https://github.com/Herbertofury/TS4-Accelerator/wiki/Development-Checkpoint) for current source lineage and open acceptance gates.
+
 # Reusable host-zlib fixture corpus
 
 Run `python build_and_test.py` with Python's standard library. The script creates small owned fixtures and validates them with the host `zlib` module. No vendor binaries, ctypes/FFI, candidate decoder packages, downloads or installations are used.

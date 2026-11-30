@@ -1,3 +1,5 @@
+> **Historical research retained from the prior live Wiki.** This page preserves its original findings, experiments and limitations; it does not certify the 0.7.1-dev.1 candidate. See [Development Checkpoint](https://github.com/Herbertofury/TS4-Accelerator/wiki/Development-Checkpoint) for current source lineage and open acceptance gates.
+
 # Capacity-only control: peak recovered, timing remedy not supported
 
 13 October 2026. Completed focused mechanism experiment. **No promotion or default integration.** All 864 timing processes, 288 separate allocator processes and 54 untimed parity/fault runs passed. All samples and adverse results are retained.

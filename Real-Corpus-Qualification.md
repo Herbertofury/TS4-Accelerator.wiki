@@ -1,3 +1,5 @@
+> **Historical research retained from the prior live Wiki.** This page preserves its original findings, experiments and limitations; it does not certify the 0.7.1-dev.1 candidate. See [Development Checkpoint](https://github.com/Herbertofury/TS4-Accelerator/wiki/Development-Checkpoint) for current source lineage and open acceptance gates.
+
 # Real-corpus qualification
 
 13 October 2026. Offline Linux correctness checks of the supplied Simulation, Shared and Magic-Bot archives against the frozen combined-v2 Accelerator. Client.zip (18.51 GB as displayed by Drive) is pending sequential disk-budgeted processing. No Windows/game process was executed and no game loading/FPS improvement is established.

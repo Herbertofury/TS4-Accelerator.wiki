@@ -1,3 +1,5 @@
+> **Historical research retained from the prior live Wiki.** This page preserves its original findings, experiments and limitations; it does not certify the 0.7.1-dev.1 candidate. See [Development Checkpoint](https://github.com/Herbertofury/TS4-Accelerator/wiki/Development-Checkpoint) for current source lineage and open acceptance gates.
+
 # TS4's identified zlib boundary: candidate contracts and differential tests
 
 13 October 2026. Follow-up to `ts4-native-loading-boundaries.md`. Research and specification only: no library was installed, compiled or executed, no vendor binary was run, and no game hook was changed.

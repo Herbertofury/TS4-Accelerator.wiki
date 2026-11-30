@@ -1,3 +1,5 @@
+> **Historical research retained from the prior live Wiki.** This page preserves its original findings, experiments and limitations; it does not certify the 0.7.1-dev.1 candidate. See [Development Checkpoint](https://github.com/Herbertofury/TS4-Accelerator/wiki/Development-Checkpoint) for current source lineage and open acceptance gates.
+
 # Isolated native system-zlib reference harness
 
 This advances the decoder specification using installed tools and owned fixtures. No game binary, private engine routine, candidate decoder library, installation, download or runtime patch is involved. Compiled executables are deliberately excluded from this deliverable.

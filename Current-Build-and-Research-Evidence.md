@@ -1,3 +1,5 @@
+> **Historical research retained from the prior live Wiki.** This page preserves its original findings, experiments and limitations; it does not certify the 0.7.1-dev.1 candidate. See [Development Checkpoint](https://github.com/Herbertofury/TS4-Accelerator/wiki/Development-Checkpoint) for current source lineage and open acceptance gates.
+
 ## Real supplied-data checkpoint
 
 [Real Corpus Qualification](https://github.com/Herbertofury/TS4-Accelerator/wiki/Real-Corpus-Qualification) records checks of 392 original DBPF files and 350,169 resource occurrences across Simulation, Shared and Magic-Bot, with prepared-output/snapshot parity for Simulation and Magic-Bot. Client processing remains pending. No live-game speed claim.

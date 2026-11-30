@@ -1,3 +1,5 @@
+> **Historical research retained from the prior live Wiki.** This page preserves its original findings, experiments and limitations; it does not certify the 0.7.1-dev.1 candidate. See [Development Checkpoint](https://github.com/Herbertofury/TS4-Accelerator/wiki/Development-Checkpoint) for current source lineage and open acceptance gates.
+
 # TS4 codec caller observability: static qualification gate
 
 13 October 2026. Scope: read-only examination of ordinary code/data in the supplied Simulation_x64.dll, using Python standard-library byte parsing and the installed objdump. No vendor code was loaded, imported or executed. No patches, hooks, new software, activation components, protections or unpacking were involved. This report is separate from the completed zlib-ng qualification artifact.

@@ -1,3 +1,5 @@
+> **Historical research retained from the prior live Wiki.** This page preserves its original findings, experiments and limitations; it does not certify the 0.7.1-dev.1 candidate. See [Development Checkpoint](https://github.com/Herbertofury/TS4-Accelerator/wiki/Development-Checkpoint) for current source lineage and open acceptance gates.
+
 # Owned decoded-cache candidate: mixed, not integrated
 
 13 October 2026. Separate proposal based on the frozen combined cache-repair + writer candidate. It preserves eager decoding and removes deep clones on unique cache hits by moving owned rows into ordered scan jobs. It is not a lazy encoded-cache implementation. The frozen combined source and both earlier candidates remain unchanged.
